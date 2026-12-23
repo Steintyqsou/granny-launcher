@@ -58,7 +58,7 @@ class SosFragment : Fragment() {
         }
         binding.sosNow.onPress(mode) { placeCall(settings) }
 
-        if (!settings.sosUsable) {
+        if (!settings.sosUsable && !viewModel.demoMode) {
             // Szam nelkul nincs mit visszaszamolni. A gomb marad, de nem hazudik:
             // megnyomva megmondja, mi hianyzik.
             binding.sosCountdown.visibility = View.INVISIBLE

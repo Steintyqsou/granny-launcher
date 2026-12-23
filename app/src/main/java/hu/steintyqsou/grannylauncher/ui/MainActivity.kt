@@ -476,6 +476,12 @@ class MainActivity : AppCompatActivity() {
             (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
         ) {
             viewModel.demoMode = intent.getBooleanExtra(EXTRA_SCREENSHOT_DEMO, false)
+            intent.getStringExtra(EXTRA_SCREENSHOT_LANG)?.let { code ->
+                preferences.language = code
+                androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                    androidx.core.os.LocaleListCompat.forLanguageTags(code)
+                )
+            }
             return
         }
 
@@ -1074,6 +1080,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         const val EXTRA_SCREENSHOT_DEMO = "screenshot_demo"
+        const val EXTRA_SCREENSHOT_LANG = "screenshot_lang"
 
         private val EDIT_SCREENS = setOf(
             Screen.HOME_EDIT, Screen.TILE_EDIT, Screen.APPS_PICK, Screen.APPS_ALLOWED,
