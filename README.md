@@ -81,7 +81,7 @@ At first only **unread** messages show.
 
 <table>
 <tr>
-<td width="280"><img src="docs/screenshots/en-caregiver-home.png" width="260" alt="Caregiver mode"></td>
+<td width="280"><img src="docs/screenshots/caregiver-clock.webp" width="260" alt="Caregiver mode: hold the clock"><br><br><img src="docs/screenshots/en-caregiver-home.png" width="260" alt="Caregiver mode"></td>
 <td>
 
 **Hold the clock for 3 seconds** and enter the PIN. Granny won't bring this up by accident.

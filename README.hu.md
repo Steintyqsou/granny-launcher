@@ -81,7 +81,7 @@ Elsőre csak az **olvasatlan** üzenetek látszanak.
 
 <table>
 <tr>
-<td width="280"><img src="docs/screenshots/hu-caregiver-home.png" width="260" alt="Gondozói mód"></td>
+<td width="280"><img src="docs/screenshots/caregiver-clock.webp" width="260" alt="Gondozói mód: az óra nyomva tartása"><br><br><img src="docs/screenshots/hu-caregiver-home.png" width="260" alt="Gondozói mód"></td>
 <td>
 
 **Tartsd nyomva az órát 3 másodpercig**, és add meg a PIN-t. A nagyi ezt véletlenül nem hozza elő.
