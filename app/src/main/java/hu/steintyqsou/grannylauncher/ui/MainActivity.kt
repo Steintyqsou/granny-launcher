@@ -160,8 +160,9 @@ class MainActivity : AppCompatActivity() {
                 when (decision) {
                     BackPolicy.Action.NOTHING -> Unit
                     BackPolicy.Action.DISMISS_OVERLAY -> dismissOverlay()
-                    // A beallitasok almenuibol egy szinttel feljebb, mashonnan haza.
-                    BackPolicy.Action.GO_HOME -> goBack(currentScreen.backTarget())
+                    // A rendszer Vissza gombja (haromszog) MINDIG csak egy szintet lep;
+                    // a nagy piros Vissza sav az, ami alapbol a kezdolapra visz.
+                    BackPolicy.Action.GO_HOME -> show(currentScreen.backTarget())
                 }
             }
         })
@@ -794,7 +795,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * A Vissza sáv (és a rendszer Vissza gombja): alapból mindig a kezdőlapra,
+     * A nagy piros Vissza sáv: alapból mindig a kezdőlapra,
      * beállítva egy lépést vissza ([oneStep]).
      */
     fun goBack(oneStep: Screen) {
