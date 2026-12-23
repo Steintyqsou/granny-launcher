@@ -1,63 +1,143 @@
-# Nagyi Launcher (Granny Launcher)
+# Nagyi Launcher
 
 [English](README.md) · **Magyar**
 
-Egyszerű kezdőképernyő Androidra, idős embereknek. Nagy gombok, kevés választás, és véletlenül nem lehet kilépni belőle. Ingyenes, nyílt forráskódú, és nem kell hozzá rootolni a telefont.
+Egyszerű kezdőképernyő Androidra, idős embereknek. Nagy gombok, kevés választás, és véletlenül nem lehet kilépni belőle. Ingyenes, nyílt forráskódú, root nem kell hozzá.
 
-**[Letöltés](https://github.com/Steintyqsou/granny-launcher/releases/latest)** · Android 7.0 vagy újabb · magyar és angol nyelven
+**[⬇ Letöltés](https://github.com/Steintyqsou/granny-launcher/releases/latest)** · Android 7.0 vagy újabb · magyar és angol
+
+---
+
+## 1. A kezdőlap
 
 <table>
 <tr>
-<td align="center"><img src="docs/screenshots/hu-home.png" width="230" alt="Kezdőlap"><br>Kezdőlap</td>
-<td align="center"><img src="docs/screenshots/hu-help.png" width="230" alt="Segítségkérés visszaszámlálással"><br>Segítségkérés</td>
-<td align="center"><img src="docs/screenshots/hu-incoming-call.png" width="230" alt="Bejövő hívás"><br>Bejövő hívás</td>
-</tr>
-<tr>
-<td align="center"><img src="docs/screenshots/hu-phone.png" width="230" alt="Névjegyek"><br>Telefon</td>
-<td align="center"><img src="docs/screenshots/hu-messages.png" width="230" alt="Üzenetek"><br>Üzenetek</td>
-<td align="center"><img src="docs/screenshots/hu-caregiver-home.png" width="230" alt="Kezdőlap gondozói módban"><br>Gondozói mód</td>
+<td width="280"><img src="docs/screenshots/hu-home.png" width="260" alt="Kezdőlap"></td>
+<td>
+
+Csak az van rajta, ami kell: **Segítség**, **Telefon**, **Üzenetek**, és amit még kiteszel (Kamera, Galéria, kedvenc emberek, egy-két alkalmazás).
+
+A piros szám a csempén: nem fogadott hívás vagy olvasatlan üzenet.
+
+Kilépni nem lehet. Az értesítési sáv nem húzható le, a rendszergombok le vannak takarva, és ha mégis megnyílna valami más, a kezdőlap visszajön.
+
+</td>
 </tr>
 </table>
 
-## Egy kör a telefonon
+## 2. Segítség
 
-Nagyjából ezt mutatja be a telefonon is a bemutató, az első beállítás végén.
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/hu-help.png" width="260" alt="Segítségkérés"></td>
+<td>
 
-**Kezdőlap.** Csak az van rajta, amit a gondozó kitett: Segítség, Telefon, Üzenetek, és ha kell, Kamera, Galéria, Zseblámpa, néhány kedvenc ember vagy alkalmazás.
+Egy gombnyomás, tíz másodperc visszaszámlálás, és a telefon kihangosítva hívja a beállított számot. A gondozók közben üzenetet is kapnak.
 
-**Segítség.** Megnyomásra tíz másodperc visszaszámlálás indul, utána a telefon kihangosítva felhívja a beállított számot. Ha véletlen volt, a Vissza gomb leállítja.
+Ha véletlen volt, a **Vissza** leállítja.
 
-**Telefon.** Kedvencek, összes névjegy, hívásnapló és tárcsázó. A név melletti piros pötty azt jelzi, hogy az illető kereste, és még nem hívta vissza.
+</td>
+</tr>
+</table>
 
-**Üzenetek.** Az új üzenetek nagy betűvel. Válaszolni kész mondattal is lehet, képet is lehet küldeni.
+## 3. Telefon
 
-**Vissza.** Az alsó piros sáv bármelyik képernyőről a kezdőlapra visz.
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/hu-phone.png" width="260" alt="Telefon"></td>
+<td>
 
-**Gondozói mód.** Az órát 3 másodpercig nyomva tartva (vagy a két hangerőgombot együtt) a telefon PIN-kódot kér. Utána négy új ikon jelenik meg: fogaskerék a beállításokhoz, ceruza a kezdőlap szerkesztéséhez, lakat a visszazáráshoz, és ház, amivel a telefon saját kezdőképernyőjére lehet kilépni. Ha a kijelző lekapcsol, a gondozói mód magától véget ér.
+Elsőre csak a **kedvencek** látszanak, nagy betűvel. Egy koppintás a névre, és már hív.
 
-A nagyi ezt nem tudja véletlenül előhozni, és a PIN nélkül nem is jut tovább.
+- **Összes névjegy**: a teljes lista
+- **Hívásnapló**: ki hívott, kit hívtunk
+- **Tárcsázás**: nagy számbillentyűzet
 
-## Miben más
+Piros pötty a név mellett: ő keresett, és még nem lett visszahívva.
 
-- **Tényleg bezár, és mégsem kell hozzá root.** Az értesítési sávot nem lehet lehúzni, a rendszergombok le vannak takarva, és ha valahogy mégis megnyílna egy másik alkalmazás, a kezdőlap visszajön. Ezt a telefon akadálymentesítési szolgáltatásán keresztül csinálja, ami csak azt látja, melyik alkalmazás van elöl. Az ablakok tartalmát és a beírt szöveget nem olvassa.
-- **Saját hívó- és üzenetképernyő.** Minden telefonon ugyanúgy néz ki, óriási Fogadás és Elutasítás gombbal. A kiválasztott hívókat magától felveszi, kihangosítva.
-- **Rádiós vészgomb.** Egy olcsó 433 MHz-es távirányítóval (nyakba akasztható gomb, kulcstartó, falikapcsoló) hívást, segélyhívást vagy üzenetet lehet indítani akkor is, ha a telefon a másik szobában van. Ehhez egy házilag összerakható, pár ezer forintos Wi-Fi-s híd kell. [Építési leírás](esp8266/README.md)
-- **Szól a családnak.** Ha merül az akkumulátor, segítséget kértek, kikapcsolták a telefont vagy elment a híd jele, a gondozók SMS-t vagy Telegram-üzenetet kapnak. Okosotthon-rendszerbe (MQTT) is mehet.
-- **Nincs szerver, fiók, reklám.** Minden a telefonon marad, és csak oda megy üzenet, ahova a gondozó beállította.
+</td>
+</tr>
+</table>
 
-## Tippek
+## 4. Üzenetek
 
-- A bekapcsológombot semmilyen alkalmazás nem tudja letiltani. Egy tok, ami eltakarja, sokat segít.
-- Érdemes a telefont töltőn tartani, például egy asztali állványban. 15% alatt a felső sávban piros „Töltsd fel!” jelenik meg.
-- A Segítség gomb csak a beállított számot hívja, a 112-t magától nem.
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/hu-messages.png" width="260" alt="Üzenetek"></td>
+<td>
+
+Elsőre csak az **olvasatlan** üzenetek látszanak.
+
+- **Összes**: minden üzenet
+- **Csevegések**: személyenként, a régiekkel együtt
+- **Mentett**: amit olvasás közben elmentett
+- **Üzenet küldés**: kész mondat vagy saját szöveg, kép is mehet
+
+</td>
+</tr>
+</table>
+
+## 5. Gondozói mód
+
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/hu-caregiver-home.png" width="260" alt="Gondozói mód"></td>
+<td>
+
+**Tartsd nyomva az órát 3 másodpercig**, és add meg a PIN-t. A nagyi ezt véletlenül nem hozza elő.
+
+Négy új gomb jelenik meg:
+⚙ beállítások · ✏ kezdőlap szerkesztése · 🔒 visszazárás · 🏠 kilépés a telefon saját kezdőképernyőjére
+
+Ha a kijelző lekapcsol, a gondozói mód magától véget ér.
+
+</td>
+</tr>
+</table>
+
+### Amit gondozóként beállíthatsz
+
+- 📞 **Hívás:** automatikus hívásfogadás a kiválasztott embereknél, automatikus kihangosítás, késleltetés a véletlen hívás ellen.
+- 🖐 **Kezelés:** takaró csíkok, Vissza sáv, nagy billentyűzet, hosszú gombnyomás remegő kézhez, véletlen érintés elleni védelem.
+- 📻 **Rádiós gombok:** egy olcsó 433 MHz-es távirányító gombja lehet
+  - **gyorshívó** (felhív valakit),
+  - **üzenetküldő** (SMS, Telegram egyszerre több embernek),
+  - **funkciógomb** (SOS, hívás fogadása vagy bontása, alkalmazás megnyitása).
+
+  Akkor is működik, ha a telefon a másik szobában van. Egy házilag összerakható Wi-Fi-s híd kell hozzá: [építési leírás](esp8266/README.md).
+- 🔔 **Riasztások** (lent).
+
+## 6. Riasztások a családnak
+
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/hu-alerts.png" width="260" alt="Riasztások"></td>
+<td>
+
+A gondozók SMS-t vagy Telegram-üzenetet kapnak, ha történik valami:
+
+- 🔋 **akkumulátor és töltés**
+- 🆘 **segítségkérés**
+- 📻 **a rádiós híd állapota**
+- 📶 **telefon és hálózat**: újraindulás, kikapcsolás, Wi-Fi, repülő mód
+- 🛡 **védelem**: kikapcsolt őrző, rossz PIN. Így az is kiderül, ha a nagyi próbálkozik.
+
+Minden esemény külön kapcsolható. Okosotthonba (MQTT) is mehet.
+
+</td>
+</tr>
+</table>
+
+---
 
 ## Telepítés
 
-1. Töltsd le a `granny-launcher-<verzió>.apk` fájlt a [kiadások](https://github.com/Steintyqsou/granny-launcher/releases/latest) közül, és telepítsd a telefonra.
-2. Indítsd el. A bevezető lépésről lépésre végigvisz mindenen: PIN, engedélyek, kezdőképernyő, telefon- és SMS-alkalmazás, őrző, akkumulátor, SOS szám.
-3. A végén jön a bemutató, utána a telefon átadható.
+1. Töltsd le az APK-t a [kiadások](https://github.com/Steintyqsou/granny-launcher/releases/latest) közül, és telepítsd.
+2. Indítsd el. A bevezető végigvisz mindenen, a végén egy rövid bemutató jön.
 
-Android 13-tól előfordul, hogy az őrzőt nem engedi bekapcsolni („Korlátozott beállítás”). Ilyenkor: Beállítások → Alkalmazások → Nagyi Launcher → jobb felső ⋮ → Korlátozott beállítások engedélyezése.
+Android 13-tól előfordul, hogy az őrzőt nem engedi bekapcsolni („Korlátozott beállítás”). Ilyenkor: Beállítások → Alkalmazások → Nagyi Launcher → ⋮ → Korlátozott beállítások engedélyezése.
+
+**Tipp:** a bekapcsológombot semmilyen alkalmazás nem tudja letiltani. Egy tok, ami eltakarja, sokat segít. A telefont pedig érdemes töltőállványon tartani.
 
 ## Felelősségkizárás
 
@@ -69,7 +149,7 @@ A program nem orvosi eszköz, és nem helyettesíti a 112-t.
 
 ## Fejlesztőknek
 
-A forrás Kotlinban készült, JDK 17 és Android SDK 34 kell hozzá. Fordítás és tesztek: `.\selftest.ps1 -Apk`. A híd firmware-e és kapcsolási rajza az [`esp8266`](esp8266/README.md) mappában van, a riasztások kódjai az [`AlertEvent.kt`](app/src/main/java/hu/steintyqsou/grannylauncher/core/alert/AlertEvent.kt) fájlban.
+Kotlin, JDK 17, Android SDK 34. Fordítás és tesztek: `.\selftest.ps1 -Apk`. A híd firmware-e és kapcsolási rajza: [`esp8266`](esp8266/README.md). Riasztáskódok: [`AlertEvent.kt`](app/src/main/java/hu/steintyqsou/grannylauncher/core/alert/AlertEvent.kt).
 
 ## Licenc
 

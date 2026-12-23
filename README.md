@@ -1,63 +1,143 @@
-# Granny Launcher (Nagyi Launcher)
+# Granny Launcher
 
 **English** · [Magyar](README.hu.md)
 
-A simple Android home screen for elderly people. Big buttons, few choices, and no way to leave it by accident. Free, open source, and no root needed.
+A simple Android home screen for elderly people. Big buttons, few choices, and no way to leave it by accident. Free, open source, no root needed.
 
-**[Download](https://github.com/Steintyqsou/granny-launcher/releases/latest)** · Android 7.0 or newer · English and Hungarian
+**[⬇ Download](https://github.com/Steintyqsou/granny-launcher/releases/latest)** · Android 7.0 or newer · English and Hungarian
+
+---
+
+## 1. The home screen
 
 <table>
 <tr>
-<td align="center"><img src="docs/screenshots/en-home.png" width="230" alt="Home screen"><br>Home screen</td>
-<td align="center"><img src="docs/screenshots/en-help.png" width="230" alt="Call for help with countdown"><br>Call for help</td>
-<td align="center"><img src="docs/screenshots/en-incoming-call.png" width="230" alt="Incoming call"><br>Incoming call</td>
-</tr>
-<tr>
-<td align="center"><img src="docs/screenshots/en-phone.png" width="230" alt="Contacts"><br>Phone</td>
-<td align="center"><img src="docs/screenshots/en-messages.png" width="230" alt="Messages"><br>Messages</td>
-<td align="center"><img src="docs/screenshots/en-caregiver-home.png" width="230" alt="Home screen in caregiver mode"><br>Caregiver mode</td>
+<td width="280"><img src="docs/screenshots/en-home.png" width="260" alt="Home screen"></td>
+<td>
+
+Only what's needed: **Help**, **Phone**, **Messages**, plus anything else you add (Camera, Gallery, favourite people, an app or two).
+
+A red number on a tile means a missed call or an unread message.
+
+There's no way out. The notification shade can't be pulled down, the system buttons are covered, and if something else opens anyway, the home screen comes back.
+
+</td>
 </tr>
 </table>
 
-## A quick tour
+## 2. Help
 
-This is roughly what the built-in tour shows at the end of the first setup.
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/en-help.png" width="260" alt="Call for help"></td>
+<td>
 
-**Home screen.** Only what the caregiver put there: Help, Phone, Messages, and if needed Camera, Gallery, Flashlight, a few favourite people or apps.
+One press, a ten-second countdown, and the phone calls the number you set, on speaker. Caregivers get a message at the same time.
 
-**Help.** Pressing it starts a ten-second countdown, then the phone calls the number you set, on speaker. If it was an accident, Back cancels it.
+If it was an accident, **Back** cancels it.
 
-**Phone.** Favourites, all contacts, call log and a dial pad. A red dot next to a name means that person called and hasn't been called back yet.
+</td>
+</tr>
+</table>
 
-**Messages.** New messages in large text. Replies can be picked from ready-made sentences, and pictures can be sent too.
+## 3. Phone
 
-**Back.** The red bar at the bottom takes you to the home screen from anywhere.
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/en-phone.png" width="260" alt="Phone"></td>
+<td>
 
-**Caregiver mode.** Hold the clock for 3 seconds (or both volume buttons together) and the phone asks for a PIN. Four new icons appear: a gear for settings, a pencil to edit the home screen, a padlock to lock it again, and a house to switch to the phone's own home screen. When the screen turns off, caregiver mode ends by itself.
+At first only the **favourites** show, in large letters. Tap a name and the call starts.
 
-Granny can't bring this up by accident, and without the PIN she can't get any further.
+- **All contacts**: the full list
+- **Call log**: who called, who we called
+- **Dial**: a big number pad
 
-## What makes it different
+A red dot next to a name: that person called and hasn't been called back yet.
 
-- **It really locks the phone, without root.** The notification shade can't be pulled down, the system buttons are covered, and if another app somehow opens, the home screen comes back. This works through the phone's accessibility service, which only sees which app is in front. It doesn't read what's on screen or what's typed.
-- **Its own call and message screens.** They look the same on every phone, with huge Answer and Decline buttons. Calls from people you choose are answered automatically, on speaker.
-- **Radio panic button.** A cheap 433 MHz remote (pendant, key fob, wall switch) can start a call, an SOS or a message even when the phone is in another room. It needs a small Wi-Fi bridge you can build yourself for a few dollars. [Build guide](esp8266/README.md) (Hungarian)
-- **It tells the family.** When the battery runs low, someone asks for help, the phone is switched off or the bridge goes quiet, caregivers get an SMS or a Telegram message. It can also report to a smart-home system (MQTT).
-- **No server, no account, no ads.** Everything stays on the phone, and messages only go where the caregiver set them to.
+</td>
+</tr>
+</table>
 
-## Tips
+## 4. Messages
 
-- No app can disable the power button. A case that covers it helps a lot.
-- Keep the phone on a charger, for example a desk stand. Below 15% a red "Charge me!" shows in the top bar.
-- The Help button only calls the number you set. It does not call 112/911 on its own.
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/en-messages.png" width="260" alt="Messages"></td>
+<td>
+
+At first only **unread** messages show.
+
+- **All**: every message
+- **Chats**: grouped by person, with the older ones
+- **Saved**: messages she saved while reading
+- **New message**: a ready-made sentence or her own text, pictures too
+
+</td>
+</tr>
+</table>
+
+## 5. Caregiver mode
+
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/en-caregiver-home.png" width="260" alt="Caregiver mode"></td>
+<td>
+
+**Hold the clock for 3 seconds** and enter the PIN. Granny won't bring this up by accident.
+
+Four new buttons appear:
+⚙ settings · ✏ edit the home screen · 🔒 lock again · 🏠 switch to the phone's own home screen
+
+When the screen turns off, caregiver mode ends by itself.
+
+</td>
+</tr>
+</table>
+
+### What you can set up as a caregiver
+
+- 📞 **Calls:** automatic answering for the people you choose, automatic speakerphone, a delay against accidental calls.
+- 🖐 **Handling:** cover strips, Back bar, large keyboard, long press for shaky hands, accidental-touch protection.
+- 📻 **Radio buttons:** a button on a cheap 433 MHz remote can be
+  - a **speed-dial button** (calls someone),
+  - a **message button** (SMS or Telegram to several people at once),
+  - a **function button** (SOS, answer or hang up, open an app).
+
+  Works even when the phone is in another room. It needs a small Wi-Fi bridge you can build yourself: [build guide](esp8266/README.md) (Hungarian).
+- 🔔 **Alerts** (below).
+
+## 6. Alerts for the family
+
+<table>
+<tr>
+<td width="280"><img src="docs/screenshots/en-alerts.png" width="260" alt="Alerts"></td>
+<td>
+
+Caregivers get an SMS or a Telegram message when something happens:
+
+- 🔋 **battery and charging**
+- 🆘 **a call for help**
+- 📻 **radio bridge status**
+- 📶 **phone and network**: restart, shutdown, Wi-Fi, aeroplane mode
+- 🛡 **protection**: guard turned off, wrong PIN. So you'll know if Granny is trying to get out.
+
+Every event can be turned on or off. Alerts can also go to a smart-home system (MQTT).
+
+</td>
+</tr>
+</table>
+
+---
 
 ## Installing
 
-1. Download `granny-launcher-<version>.apk` from the [releases](https://github.com/Steintyqsou/granny-launcher/releases/latest) and install it on the phone.
-2. Open it. The setup walks you through everything step by step: PIN, permissions, home screen, phone and SMS app, guard, battery, SOS number.
-3. The tour comes last. After that the phone is ready to hand over.
+1. Download the APK from the [releases](https://github.com/Steintyqsou/granny-launcher/releases/latest) and install it.
+2. Open it. The setup walks you through everything and ends with a short tour.
 
-On Android 13 and later the guard sometimes can't be turned on ("Restricted setting"). In that case: Settings → Apps → Granny Launcher → ⋮ in the top right → Allow restricted settings.
+On Android 13 and later the guard sometimes can't be turned on ("Restricted setting"). In that case: Settings → Apps → Granny Launcher → ⋮ → Allow restricted settings.
+
+**Tip:** no app can disable the power button. A case that covers it helps a lot. It's also worth keeping the phone on a charging stand.
 
 ## Disclaimer
 
@@ -69,7 +149,7 @@ This app is not a medical device and does not replace the emergency number.
 
 ## For developers
 
-Written in Kotlin; you need JDK 17 and Android SDK 34. Build and tests: `.\selftest.ps1 -Apk`. The bridge firmware and wiring are in [`esp8266`](esp8266/README.md), the alert codes in [`AlertEvent.kt`](app/src/main/java/hu/steintyqsou/grannylauncher/core/alert/AlertEvent.kt).
+Kotlin, JDK 17, Android SDK 34. Build and tests: `.\selftest.ps1 -Apk`. Bridge firmware and wiring: [`esp8266`](esp8266/README.md). Alert codes: [`AlertEvent.kt`](app/src/main/java/hu/steintyqsou/grannylauncher/core/alert/AlertEvent.kt).
 
 ## License
 

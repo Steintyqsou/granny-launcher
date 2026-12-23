@@ -49,6 +49,13 @@ class SosFragment : Fragment() {
         binding.sosHeadline.text = getString(R.string.sos_headline, sosDisplayName(requireContext(), settings.sosName))
         binding.sosNumber.text =
             if (settings.sosUsable) settings.sosNumber else getString(R.string.sos_no_number)
+        // Bemutato / kepernyokep: kitalalt nev es szam, es hivas sincs.
+        if (viewModel.demoMode) {
+            viewModel.favorites.value?.firstOrNull()?.let {
+                binding.sosHeadline.text = getString(R.string.sos_headline, it.name)
+                binding.sosNumber.text = it.number
+            }
+        }
         binding.sosNow.onPress(mode) { placeCall(settings) }
 
         if (!settings.sosUsable) {
@@ -74,6 +81,7 @@ class SosFragment : Fragment() {
 
     private fun placeCall(settings: LauncherSettings) {
         if (called) return
+        if (viewModel.demoMode) return
         if (!settings.sosUsable) {
             Toast.makeText(requireContext(), R.string.sos_no_number, Toast.LENGTH_LONG).show()
             return

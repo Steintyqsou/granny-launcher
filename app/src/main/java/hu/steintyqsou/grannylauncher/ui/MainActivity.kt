@@ -468,6 +468,16 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
 
+        // Kepernyokepekhez (csak debug buildben): peldaadatok a bemutato nelkul,
+        // hogy a telefon valodi nevjegyei es uzenetei ne keruljenek a kepekre.
+        // adb shell am start -n hu.steintyqsou.grannylauncher/.ui.MainActivity --ez screenshot_demo true
+        if (intent?.hasExtra(EXTRA_SCREENSHOT_DEMO) == true &&
+            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        ) {
+            viewModel.demoMode = intent.getBooleanExtra(EXTRA_SCREENSHOT_DEMO, false)
+            return
+        }
+
         val phase = CallHub.current.phase
         applyCallWindowFlags(phase)
 
@@ -1061,6 +1071,8 @@ class MainActivity : AppCompatActivity() {
             Screen.SETTINGS_ALERT_EVENTS, Screen.SETTINGS_ALERT_GROUP, Screen.SETTINGS_TELEGRAM,
             Screen.SETTINGS_TELEGRAM_CHATS, Screen.SETTINGS_MQTT, Screen.SETTINGS_ALERT_FORMAT,
         )
+
+        const val EXTRA_SCREENSHOT_DEMO = "screenshot_demo"
 
         private val EDIT_SCREENS = setOf(
             Screen.HOME_EDIT, Screen.TILE_EDIT, Screen.APPS_PICK, Screen.APPS_ALLOWED,
