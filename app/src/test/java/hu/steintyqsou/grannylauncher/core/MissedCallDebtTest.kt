@@ -80,4 +80,28 @@ class MissedCallDebtTest {
         }
         assertEquals(1, CallLogGrouping.missedCallerCount(kataVisszahivva))
     }
+
+    private fun call(n: String, t: Long, missed: Boolean = false, talked: Boolean = false) =
+        MissedCallDebt.LogCall(n, t, missed, talked)
+
+    @org.junit.Test
+    fun `nem fogadott marad, amig nem volt utana beszelgetes`() {
+        val kata = "+36301111111"
+        // Kicsengett, senki nem vette fel (0 mp): marad.
+        assertEquals(listOf(false, true), MissedCallDebt.owed(listOf(call(kata, 20), call(kata, 10, missed = true))))
+        // Visszahivta, beszeltek: rendezve.
+        assertEquals(listOf(false, false), MissedCallDebt.owed(listOf(call("06 30 111 1111", 20, talked = true), call(kata, 10, missed = true))))
+        // Kata hivta ujra, es a nagyi felvette: az is rendezi.
+        assertEquals(listOf(false, false), MissedCallDebt.owed(listOf(call(kata, 30, talked = true), call(kata, 10, missed = true))))
+    }
+
+    @org.junit.Test
+    fun `korabbi beszelgetes es mas ember hivasa nem rendezi`() {
+        val kata = "+36301111111"
+        val sanyi = "+36302222222"
+        assertEquals(
+            listOf(false, true, false),
+            MissedCallDebt.owed(listOf(call(sanyi, 30, talked = true), call(kata, 20, missed = true), call(kata, 10, talked = true))),
+        )
+    }
 }

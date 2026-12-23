@@ -49,4 +49,21 @@ object MissedCallDebt {
      * hiba, és nem szabad visszacsúsznia „kényelmi" okból.
      */
     const val OPENING_LOG_SETTLES = false
+
+    /** Egy hívás a naplóból, a tartozás eldöntéséhez. */
+    data class LogCall(val number: String, val timestamp: Long, val missed: Boolean, val talked: Boolean)
+
+    /**
+     * Melyik nem fogadott hívás tartozás még: amelyik UTÁN nem volt valódi
+     * beszélgetés ugyanazzal a számmal. Beszélgetés = létrejött hívás (0 mp-nél
+     * hosszabb), mindegy, ki hívott kit. A rendszer „látott” jelölése nem számít:
+     * azt egy értesítés elhúzása is törli, a nagyi pedig még nem beszélt senkivel.
+     *
+     * @return a [calls] sorrendjében, hívásonként: tartozás-e
+     */
+    fun owed(calls: List<LogCall>): List<Boolean> = calls.map { m ->
+        m.missed && calls.none {
+            it.talked && it.timestamp > m.timestamp && PhoneNumbers.sameNumber(it.number, m.number)
+        }
+    }
 }

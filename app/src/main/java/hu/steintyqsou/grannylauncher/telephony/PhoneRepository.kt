@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import hu.steintyqsou.grannylauncher.core.CallDirection
 import hu.steintyqsou.grannylauncher.core.CallEntry
 import hu.steintyqsou.grannylauncher.core.Contact
+import hu.steintyqsou.grannylauncher.core.MissedCallDebt
 import hu.steintyqsou.grannylauncher.core.Message
 import hu.steintyqsou.grannylauncher.core.MessageDirection
 import hu.steintyqsou.grannylauncher.core.PhoneNumbers
@@ -81,14 +82,14 @@ class PhoneRepository(private val context: Context) {
         // latna a naploban, es nem tudna, ki kereste.
         val nevek = nameByNumber()
 
-        query(
+        val sorok = query(
             uri = CallLog.Calls.CONTENT_URI,
             projection = arrayOf(
                 CallLog.Calls.CACHED_NAME,
                 CallLog.Calls.NUMBER,
                 CallLog.Calls.TYPE,
                 CallLog.Calls.DATE,
-                CallLog.Calls.NEW,
+                CallLog.Calls.DURATION,
             ),
             sortOrder = "${CallLog.Calls.DATE} DESC LIMIT $limit",
         ) { c ->
@@ -99,6 +100,7 @@ class PhoneRepository(private val context: Context) {
             val type = c.getInt(2)
             val date = c.getLong(3)
             if (number.isEmpty()) return@query null
+            val missed = type == CallLog.Calls.MISSED_TYPE || type == CallLog.Calls.REJECTED_TYPE
             CallEntry(
                 name = name,
                 number = number,
@@ -109,9 +111,17 @@ class PhoneRepository(private val context: Context) {
                 missed = type == CallLog.Calls.MISSED_TYPE || type == CallLog.Calls.REJECTED_TYPE,
                 timeLabel = RelativeTime.label(date, now, zone, lang),
                 timestamp = date,
-                unseen = c.getInt(4) != 0,
-            )
+                unseen = missed,
+            ) to (!missed && c.getLong(4) > 0)
         }
+
+        // Piros marad, amig ugyanazzal a szammal nem volt UTANA valodi
+        // beszelgetes (barki hivta a masikat). A rendszer NEW jelzoje nem jo:
+        // azt egy ertesites elhuzasa is torli, a sikeres visszahivas pedig nem.
+        val tartozik = MissedCallDebt.owed(
+            sorok.map { (e, beszeltek) -> MissedCallDebt.LogCall(e.number, e.timestamp, e.missed, beszeltek) }
+        )
+        sorok.mapIndexed { i, (e, _) -> e.copy(unseen = tartozik[i]) }
     }
 
     /**
