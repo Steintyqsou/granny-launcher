@@ -1,0 +1,560 @@
+<resources>
+    <string name="app_name">Nagyi Launcher</string>
+
+    <string name="guard_label">Nagyi Launcher őrző</string>
+    <string name="guard_description">Két dologra kell. 1) Őrző: bent tartja a felhasználót a launcherben — nem engedi lehúzni az értesítési sávot, eltakarja a rendszergombokat, visszahozza a launchert, ha más alkalmazás nyílna meg, és kiszűri az Áttekintés/Menü/Asszisztens gombot. 2) A kijelző lekapcsolása a kezdőlap szürke négyzetével. Csak azt látja, melyik alkalmazás van előtérben; az ablakok tartalmát és a beírt szöveget nem olvassa, semmit nem küld el.</string>
+
+    <string name="home_sos">Segítség</string>
+    <string name="home_phone">Telefon</string>
+    <string name="home_messages">Üzenetek</string>
+    <string name="back">VISSZA</string>
+    <string name="sos_badge" translatable="false">SOS</string>
+    <string name="arrow_up" translatable="false">▲</string>
+    <string name="arrow_down" translatable="false">▼</string>
+    <string name="backspace" translatable="false">⌫</string>
+    <string name="pin_placeholder" translatable="false">____</string>
+
+    <string name="phone_title">Telefon</string>
+    <string name="phone_all_contacts">Összes névjegy</string>
+    <string name="phone_call_log">Hívás napló</string>
+    <string name="phone_dial">Tárcsázás</string>
+    <string name="phone_call">Hívás</string>
+    <string name="phone_back_to_letters">← Betűk</string>
+    <string name="phone_no_favorites">Még nincs kedvenc.\nA Névjegyek alkalmazásban csillagozd meg,\nakit ide szeretnél.</string>
+    <string name="phone_no_contacts">Nincs névjegy.</string>
+    <string name="phone_no_log">Nincs hívás a naplóban.</string>
+    <string name="phone_letter_title">%1$s — %2$d névjegy</string>
+    <string name="phone_unknown">Ismeretlen szám</string>
+    <string name="phone_manage">Kezelés</string>
+    <string name="phone_edit_favorites">Kedvencek szerkesztése</string>
+    <string name="phone_favorites_title">Kedvencek kezelése</string>
+    <string name="phone_favorites_hint">Koppints a névre: a csillag jelöli, ki kedvenc.</string>
+    <string name="contact_edit">Névjegy szerkesztése</string>
+    <string name="contact_delete">Névjegy törlése</string>
+    <string name="contact_delete_question">Biztosan törlöd?</string>
+    <string name="contact_delete_message">%1$s\n%2$s\n\nA névjegy minden számával együtt törlődik.</string>
+    <string name="contact_delete_yes">Törlés</string>
+    <string name="contact_failed">Nem sikerült. Engedélyezd a Névjegyek írását a launchernek.</string>
+    <string name="contact_editor_new">Új névjegy</string>
+    <string name="contact_editor_edit">Névjegy szerkesztése</string>
+    <string name="contact_name">Név</string>
+    <string name="contact_number">Telefonszám</string>
+    <string name="contact_tap_to_type">Koppints ide a beíráshoz</string>
+    <string name="contact_favorite">Kedvenc</string>
+    <string name="contact_save">Mentés</string>
+    <string name="contact_hint_new">Írd be a nevet. Ha már el van mentve, a számát is beírom.</string>
+    <string name="contact_hint_found">Már el van mentve — a számát beírtam. Átírhatod.</string>
+    <string name="contact_hint_unknown">Új névjegy lesz. Add meg a telefonszámot.</string>
+    <string name="contact_hint_editing">A név és a szám is átírható.</string>
+    <string name="contact_need_name">Add meg a nevet.</string>
+    <string name="contact_need_number">Adj meg egy hívható telefonszámot.</string>
+
+    <string name="messages_title">Üzenetek</string>
+    <string name="messages_all">Összes</string>
+    <string name="messages_saved">Mentett</string>
+    <string name="messages_compose">Üzenet küldés</string>
+    <string name="messages_chats">Csevegések</string>
+    <string name="messages_you">Ön: %1$s</string>
+    <string name="messages_no_chats">Még nincs beszélgetés.</string>
+    <string name="messages_chat_empty">Ebben a beszélgetésben még nincs üzenet.</string>
+    <string name="messages_reply">Válasz</string>
+    <string name="messages_send">Küldés</string>
+    <string name="messages_sent">Elküldve: %1$s</string>
+    <string name="messages_save">Mentés</string>
+    <string name="messages_saved_state">Mentve</string>
+    <string name="messages_recipient">KINEK?</string>
+    <string name="messages_what">MIT ÜZEN?</string>
+    <string name="messages_to">Címzett:</string>
+    <string name="messages_type_hint">Írja be az üzenetet…</string>
+    <string name="messages_empty">Nincs üzenet.</string>
+    <string name="messages_all_read">Nincs új üzenet.\nAz „Összes" gombbal a régiek is előjönnek.</string>
+
+    <string name="settings_title">Beállítások</string>
+    <string name="settings_group_call">Hívás</string>
+    <string name="settings_group_call_hint">SOS szám, automatikus fogadás, kihangosítás, késleltetés</string>
+    <string name="settings_group_handling_hint">Gombnyomás, érintésvédelem, görgetés, képernyőzár, vaku</string>
+    <string name="settings_group_radio_hint">Távirányító gombjai, a híd címe és portja</string>
+    <string name="settings_group_handling">Kezelés</string>
+    <string name="settings_group_radio">Rádiós gombok</string>
+    <string name="settings_permissions">Engedélyek megadása</string>
+    <string name="settings_permissions_ok">Minden megvan</string>
+    <string name="settings_permissions_missing">Hiányzik: %1$s</string>
+    <string name="settings_permissions_done">Minden engedély megvan.</string>
+    <string name="settings_permissions_left">Nem minden lett megadva. A gombbal újra kérhető.</string>
+    <string name="settings_perm_runtime">engedélyek</string>
+    <string name="settings_perm_dialer">telefon-alkalmazás</string>
+    <string name="settings_perm_sms">üzenetküldő alkalmazás</string>
+    <string name="settings_mms_send">MMS küldés engedélyezése</string>
+    <string name="settings_mms_send_hint">Kép küldése üzenetben. Kikapcsolva csak fogadni lehet képet.</string>
+    <string name="settings_system_keyboard">Külső billentyűzet használata</string>
+    <string name="settings_system_keyboard_hint">A telefon saját billentyűzete a nagy gombos helyett</string>
+    <string name="settings_system_keyboard_forced">Ehhez a nyelvhez csak a telefon billentyűzete érhető el</string>
+    <string name="home_camera">Kamera</string>
+    <string name="camera_title">Kamera</string>
+    <string name="camera_photo">Fotó</string>
+    <string name="camera_video">Videó</string>
+    <string name="camera_shutter">Fénykép készítése</string>
+    <string name="camera_record">Felvétel indítása vagy leállítása</string>
+    <string name="camera_flash_auto">⚡ Auto</string>
+    <string name="camera_flash_off">⚡ Ki</string>
+    <string name="camera_flash_on">⚡ Be</string>
+    <string name="camera_gallery">Galéria</string>
+    <string name="camera_saved">Elmentve a galériába.</string>
+    <string name="camera_video_saved">A videó elmentve a galériába.</string>
+    <string name="camera_failed">Nem sikerült elmenteni.</string>
+    <string name="camera_no_permission">A kamerához engedély kell.</string>
+    <string name="camera_unavailable">A kamera nem indítható.</string>
+    <string name="camera_recording" translatable="false">● %1$s</string>
+    <string name="gallery_title">Galéria</string>
+    <string name="zoom_label">Nagyítás</string>
+    <string name="zoom_min" translatable="false">1×</string>
+    <string name="zoom_max" translatable="false">5×</string>
+    <string name="player_play">Lejátszás vagy megállítás</string>
+    <string name="player_position">Hol tart a videó</string>
+    <string name="player_time" translatable="false">%1$s / %2$s</string>
+    <string name="gallery_empty">Még nincs kép.</string>
+    <string name="gallery_no_permission">A képek megjelenítéséhez engedély kell.</string>
+    <string name="gallery_delete">Törlés</string>
+    <string name="gallery_share">Megosztás</string>
+    <string name="gallery_close">Bezárás</string>
+    <string name="gallery_delete_question">Biztosan törlöd?</string>
+    <string name="gallery_delete_photo">A kép végleg törlődik a telefonról.</string>
+    <string name="gallery_delete_video">A videó végleg törlődik a telefonról.</string>
+    <string name="gallery_delete_failed">Nem sikerült törölni.</string>
+    <string name="messages_pick_recipient">Címzett: koppints ide a kiválasztáshoz</string>
+    <string name="messages_attachment">📷 Csatolt kép</string>
+    <string name="settings_perm_guard">őrző</string>
+    <string name="settings_perm_battery">akkumulátor-mentesség</string>
+    <string name="settings_sos_number">SOS szám</string>
+    <string name="settings_sos_number_empty">Nincs megadva — a segítségkérés nem működik</string>
+    <string name="settings_auto_answer">Automatikus hívásfogadás</string>
+    <string name="settings_auto_answer_none">Senkinél nincs bekapcsolva</string>
+    <string name="settings_auto_answer_hint">A kijelölt hívók hívását %1$d másodperc után magától fogadja.</string>
+    <string name="settings_auto_speaker">Automatikus kihangosítás</string>
+    <string name="settings_auto_speaker_hint">Minden hívás kihangosítva — a kimenő már a kicsengéstől</string>
+    <string name="settings_long_press">Hosszú gombnyomás mód</string>
+    <string name="settings_long_press_hint">A nagy gombok csak nyomva tartásra indulnak el</string>
+    <string name="settings_flash">Vaku engedélyezése</string>
+    <string name="settings_flash_hint">Vaku gomb az idő mellett</string>
+    <string name="settings_finger_scroll">Görgetés húzással</string>
+    <string name="settings_finger_scroll_on">Húzásra is görget — kikapcsolva csak a nyilakkal lehet</string>
+    <string name="settings_finger_scroll_off">Csak a ▲/▼ gombokkal görget</string>
+    <string name="settings_lock_failed">A védett mód nem él — kapcsolja be az őrzőt a Beállításokban (akadálymentesítés)</string>
+    <string name="admin_lock_engage">Védett mód bekapcsolása és kilépés az admin módból</string>
+    <string name="admin_exit_home">Védett mód kikapcsolása és kilépés a rendszer kezdőképernyőjére</string>
+    <!-- Radios gomb -->
+    <string name="radio_channel">Rádiós gomb figyelése</string>
+    <string name="radio_listening">UDP port: %1$d</string>
+    <string name="sleep_button">Képernyő lekapcsolása</string>
+    <string name="sleep_failed">A képernyő nem kapcsolható le — ehhez az őrzőnek (akadálymentesítés) futnia kell</string>
+    <string name="settings_radio">Program</string>
+    <string name="settings_radio_hint">Távirányító gombjához művelet rendelése</string>
+    <string name="settings_radio_count">%1$d gomb beállítva</string>
+    <string name="settings_radio_none">Még nincs beállított gomb</string>
+    <string name="settings_radio_address">Híd címe</string>
+    <string name="settings_radio_address_any">Bárkitől</string>
+    <string name="settings_radio_port">Híd port</string>
+    <string name="settings_radio_port_bad">1 és 65535 közötti portot adjon meg</string>
+    <string name="radio_title">Rádiós gomb</string>
+    <string name="radio_press">Nyomja meg a gombot a távirányítón</string>
+    <string name="radio_waiting">Várakozás a kódra…</string>
+    <string name="radio_code">Kód: %1$d</string>
+    <string name="radio_status_listening">Figyelés a(z) %1$d porton</string>
+    <string name="radio_status_stopped">A figyelés áll</string>
+    <string name="radio_status_failed">A port nem nyitható: %1$s</string>
+    <string name="radio_taken">Ehhez a gombhoz már tartozik művelet</string>
+    <string name="radio_free">Válasszon műveletet ehhez a gombhoz</string>
+    <string name="radio_not_executed">Ezen a képernyőn a gomb nem hajtja végre a műveletet</string>
+    <string name="radio_modify">MÓDOSÍTÁS</string>
+    <string name="radio_delete">TÖRLÉS</string>
+    <string name="radio_action_speed_dial">Gyorshívó</string>
+    <string name="radio_action_sos" translatable="false">SOS</string>
+    <string name="radio_action_sms">Üzenet küldése</string>
+    <string name="radio_action_answer">Felvesz</string>
+    <string name="radio_action_hangup">Lerak</string>
+    <string name="radio_action_speed_dial_of">Gyorshívó · %1$s</string>
+    <string name="radio_action_sms_of">Üzenet → %1$s</string>
+    <string name="radio_pick_number">Kit hívjon ez a gomb?</string>
+    <string name="radio_pick_app">Melyik alkalmazást nyissa meg ez a gomb?</string>
+    <string name="radio_action_open_app">Alkalmazás megnyitása</string>
+    <string name="radio_action_open_app_of">Megnyitja: %1$s</string>
+    <string name="radio_apps_loading">Alkalmazások betöltése…</string>
+    <string name="radio_pick_sms">Kinek küldjön üzenetet?</string>
+    <string name="radio_sms_text">Az elküldendő üzenet</string>
+    <string name="radio_probe_alive">Kapcsolat: ÉL · életjel %1$d mp-e</string>
+    <string name="radio_probe_dead">Kapcsolat: NINCS · utolsó életjel %1$d mp-e</string>
+    <string name="radio_probe_never">Kapcsolat: még nem jött életjel a hídtól</string>
+    <string name="radio_probe_code">· utolsó kód %1$d mp-e</string>
+    <string name="radio_doze">Akkumulátor-korlátozás</string>
+    <string name="radio_doze_exempt">Mentesítve — a gomb alvó telefonnál is működik</string>
+    <string name="radio_doze_limited">KORLÁTOZVA — alvó telefonnál elmaradhat a gomb. Koppintson a feloldáshoz.</string>
+    <string name="radio_doze_failed">A rendszer párbeszéde nem nyílt meg. Védett módban előbb lépjen ki a ház ikonnal.</string>
+    <string name="radio_saved">Elmentve</string>
+    <string name="radio_deleted">Törölve</string>
+    <string name="call_countdown_title">Hívás indul</string>
+    <string name="call_countdown_cancel">MÉGSE</string>
+    <string name="call_countdown_now">Hívás most</string>
+    <string name="settings_outgoing_delay">Hívás késleltetése</string>
+    <string name="settings_outgoing_delay_hint">A képernyőről indított hívás előtt visszaszámlálás, ami lefújható</string>
+    <string name="settings_outgoing_delay_time">Késleltetés ideje</string>
+    <string name="settings_outgoing_delay_seconds">%1$d másodperc</string>
+    <string name="settings_outgoing_delay_bad">1 és 30 másodperc közötti számot adjon meg</string>
+    <string name="settings_touch_guard">Véletlen érintés elleni védelem</string>
+    <string name="settings_touch_guard_hint">Letakart érzékelőnél (zseb, fülhöz emelve) a képernyő nem reagál</string>
+    <string name="settings_touch_guard_missing">Ezen a telefonon nincs közelségérzékelő</string>
+    <string name="settings_lock_screen">Egyszerű képernyőzár</string>
+    <string name="settings_lock_screen_hint">Felébredés után 1 → 2 → 3 a sarkokban</string>
+    <string name="settings_exit_launcher_failed">Nem találtam másik kezdőképernyőt ezen a telefonon.</string>
+    <string name="settings_default_home">Alapértelmezett kezdőképernyő</string>
+    <string name="settings_default_home_on">Igen — a Kezdőlap gomb ide hoz vissza</string>
+    <string name="settings_default_home_off">Nem — válassza ki az Nagyi Launchert, és „Mindig”</string>
+    <string name="settings_on">BE</string>
+    <string name="settings_off">KI</string>
+    <string name="settings_save">Mentés</string>
+    <string name="settings_cancel">Mégse</string>
+
+    <string name="sos_label">SEGÍTSÉGKÉRÉS</string>
+    <string name="sos_headline">Felhívjuk: %1$s</string>
+    <string name="sos_countdown">másodperc múlva\nindul a hívás</string>
+    <string name="sos_now">Hívás most</string>
+    <string name="sos_no_number">Nincs SOS szám beállítva.</string>
+
+    <string name="incoming_label">BEJÖVŐ HÍVÁS</string>
+    <string name="incoming_answer">Fogadás</string>
+    <string name="incoming_reject">Elutasítás</string>
+    <string name="incoming_auto">másodperc múlva\nmagától fogadja</string>
+    <string name="call_in_progress">HÍVÁS FOLYAMATBAN</string>
+    <string name="call_dialing">KICSENG…</string>
+    <string name="call_keypad">Billentyűzet</string>
+    <string name="call_keypad_close">Bezárás</string>
+    <string name="call_speaker">Kihangosítás</string>
+    <string name="call_hangup">Lerakás</string>
+
+    <string name="pin_title">PIN kód</string>
+    <string name="pin_enter">Adja meg a PIN kódot</string>
+    <string name="pin_wrong">Hibás PIN kód</string>
+    <string name="pin_set">Adjon meg egy új PIN kódot</string>
+    <string name="pin_repeat">Adja meg még egyszer</string>
+    <string name="pin_mismatch">A két PIN nem egyezik</string>
+    <string name="action_failed">Nem sikerült.</string>
+    <string name="scroll_up">Feljebb</string>
+    <string name="scroll_down">Lejjebb</string>
+    <string name="flash_toggle">Vaku</string>
+    <string name="settings_open">Beállítások</string>
+    <string name="battery_label" translatable="false">%1$d%%</string>
+    <string name="status_wifi">Wi-Fi jelerősség</string>
+    <string name="status_signal">Mobil térerő</string>
+    <string name="battery_low">Töltsd fel! %1$d%%</string>
+    <string name="messages_back">Vissza</string>
+    <string name="messages_manual_number">Szám megadása</string>
+    <string name="messages_bad_number">Ez nem tűnik telefonszámnak.</string>
+    <string name="messages_no_recipient">Nincs kihez küldeni — csillagozz meg valakit a névjegyekben.</string>
+    <string name="messages_send_failed">Az üzenet nem ment el.</string>
+    <string name="messages_photo">📷 Kép</string>
+    <string name="messages_send_image">📷 Kép küldése</string>
+    <string name="messages_image_sending">Kép küldése folyamatban…</string>
+    <string name="messages_image_sent">A kép elküldve.</string>
+    <string name="messages_image_failed">A kép nem ment el. Próbáld újra később.</string>
+    <string name="messages_image_too_big">Ezt a képet nem sikerült elég kicsire venni.</string>
+    <string name="messages_mms_download_failed">Képes üzenet érkezett, de nem sikerült letölteni.</string>
+    <string name="picker_title">Kép kiválasztása</string>
+    <string name="picker_empty">Nincs kép a telefonon.</string>
+    <string name="picker_no_permission">A képek megjelenítéséhez engedély kell.</string>
+    <string name="picker_accept">Küldés</string>
+    <string name="picker_reject">Másikat</string>
+
+    <!-- Telepites utani bevezeto -->
+    <string name="onboarding_progress" translatable="false">%1$d / %2$d</string>
+    <string name="onboarding_previous">Vissza</string>
+    <string name="onboarding_next">Tovább</string>
+    <string name="onboarding_skip">Később</string>
+    <string name="onboarding_status_done">✓ Beállítva</string>
+    <string name="onboarding_status_missing">Még nincs beállítva — enélkül nem lehet továbblépni</string>
+    <string name="onboarding_status_optional">Még nincs beállítva — később a Beállításokban is megadható</string>
+    <string name="onboarding_language_title" translatable="false">Nyelv / Language</string>
+    <string name="onboarding_language_body" translatable="false">Válaszd ki a telefon nyelvét.\nChoose the language of the phone.</string>
+    <string name="onboarding_welcome_title">Üdvözöljük!</string>
+    <string name="onboarding_welcome_body">Ez a bevezető végigvezet a beállításon, mielőtt a telefont átadja annak, aki használni fogja.\n\nNéhány lépés a telefon saját beállításait nyitja meg. Ott válassza ki az Nagyi Launchert, és utána térjen vissza ide.</string>
+    <string name="onboarding_pin_title">Gondozói PIN kód</string>
+    <string name="onboarding_pin_body">A PIN kóddal lehet belépni a gondozói (admin) módba: innen érhetők el a Beállítások.\n\nA belépés: 3 másodpercig nyomva tartani az órát a kezdőlapon, vagy a hangerő fel és le gombot együtt.</string>
+    <string name="onboarding_pin_action">PIN beállítása</string>
+    <string name="onboarding_permissions_title">Engedélyek</string>
+    <string name="onboarding_permissions_body">A hívásokhoz, névjegyekhez, üzenetekhez és képekhez a telefon engedélyt kér. Mindegyiknél válassza az Engedélyezés lehetőséget.</string>
+    <string name="onboarding_permissions_action">Engedélyek megadása</string>
+    <string name="onboarding_home_title">Kezdőképernyő</string>
+    <string name="onboarding_home_body">Az Nagyi Launcher legyen a kezdőképernyő: a Kezdőlap gomb mindig ide hozzon vissza.\n\nA megnyíló listában válassza az Nagyi Launchert.</string>
+    <string name="onboarding_home_action">Kezdőképernyő kiválasztása</string>
+    <string name="onboarding_dialer_title">Telefon-alkalmazás</string>
+    <string name="onboarding_dialer_body">A hívásokat a launcher saját, nagy gombos képernyője kezeli. Ehhez a launchernek kell lennie a telefon-alkalmazásnak.</string>
+    <string name="onboarding_dialer_action">Telefon-alkalmazás beállítása</string>
+    <string name="onboarding_sms_title">Üzenetküldő alkalmazás</string>
+    <string name="onboarding_sms_body">Az SMS-eket és a képes üzeneteket (MMS) a launcher fogadja és küldi. Ezután más üzenetküldő alkalmazás nem kap üzenetet.</string>
+    <string name="onboarding_sms_action">Üzenetküldő beállítása</string>
+    <string name="onboarding_guard_title">Őrző</string>
+    <string name="onboarding_guard_body">A launcher a telefon akadálymentesítési (kisegítő) szolgáltatását használja, kizárólag két dologra:\n\n1. Őrző — bent tartja a felhasználót a launcherben:\n• nem engedi lehúzni az értesítési sávot, és eltakarja a képernyő alján lévő rendszergombokat;\n• ha más alkalmazás nyílna meg, visszahozza a launchert;\n• kiszűri a fizikai Áttekintés, Menü és Asszisztens gombot.\n\n2. A kijelző lekapcsolása a kezdőlap szürke négyzetével (a bekapcsológomb helyett).\n\nCsak azt látja, melyik alkalmazás került előtérbe. Az ablakok tartalmát és a beírt szöveget nem olvassa, semmit nem gyűjt és nem küld el.\n\nA gombbal elfogadja ezt, és megnyílnak az Akadálymentesítési beállítások. Ott kapcsolja be: Nagyi Launcher őrző.</string>
+    <string name="onboarding_guard_action">Elfogadom, bekapcsolom</string>
+    <string name="onboarding_battery_title">Akkumulátor</string>
+    <string name="onboarding_battery_body">Ha a telefon akkumulátor-kímélő módban altatja a launchert, a rádiós segélygomb alvó telefonnál nem mindig működik. A mentességgel mindig működik.</string>
+    <string name="onboarding_battery_action">Mentesség megadása</string>
+    <string name="onboarding_sos_title">SOS szám</string>
+    <string name="onboarding_sos_body">A kezdőlap Segítség gombja ezt a számot hívja. Adja meg egy családtag vagy gondozó számát.</string>
+    <string name="onboarding_sos_action">SOS szám megadása</string>
+    <string name="onboarding_admin_title">Gondozói mód és kilépés</string>
+    <string name="onboarding_admin_body">A telefon zárva van: a felhasználó nem tud véletlenül kilépni a launcherből.\n\nA gondozói módba így lehet belépni:\n• 3 másodpercig nyomva tartani az órát a kezdőlapon, vagy\n• a hangerő fel és le gombot együtt, 3 másodpercig,\nutána megadni a PIN kódot.\n\nGondozói módban:\n• fogaskerék — Beállítások;\n• lakat — vissza a zárt módba;\n• ház — kilépés a telefon saját kezdőképernyőjére.\n\nA gondozói mód a kijelző lekapcsolásakor magától véget ér.</string>
+    <string name="onboarding_done_title">Kész!</string>
+    <string name="onboarding_done_body">Minden fontos be van állítva.\n\nUtolsó lépésként a bemutató végigvezet a telefonon: a Telefon és az Üzenetek minden gombján, kipróbálható a zseblámpa és a kamera, és a végén a Beállításokhoz vezet. A jobb felső X-szel bármikor bezárható.\n\nKésőbb a gondozói módban (PIN) a Beállításokban minden módosítható, és a bemutató is újraindítható.</string>
+    <string name="onboarding_tour_action">Bemutató indítása</string>
+
+    <!-- Elo bemutato -->
+    <string name="tour_start">Bemutató indítása</string>
+    <string name="tour_close">Bemutató bezárása</string>
+    <string name="tour_start_hint">Végigvezet a képernyőkön, és kipróbálható a zseblámpa és a kamera</string>
+    <string name="tour_keep">Maradjon bekapcsolva</string>
+    <string name="tour_turn_off">Kapcsold ki</string>
+    <string name="tour_home_clock">Ez az óra. 3 másodpercig nyomva tartva, a PIN kód után nyílik a gondozói mód: onnan érhetők el a Beállítások, és onnan lehet kilépni.</string>
+    <string name="tour_home_sos">Segítség: megnyomva visszaszámlálás indul, utána a telefon felhívja az SOS számot, kihangosítva.</string>
+    <string name="tour_home_phone">Telefon: hívás a kedvenceknek, a névjegyeknek, és a hívásnapló. Nézzük meg!</string>
+    <string name="tour_phone_favorites">Kedvencek: a névre koppintva indul a hívás. Piros pötty: ő keresett, és még nem lett visszahívva.</string>
+    <string name="tour_phone_contacts">Összes névjegy: előbb a név kezdőbetűje, utána a név.</string>
+    <string name="tour_phone_log">Hívás napló: ki hívott és kit hívtunk. A piros szám a nem fogadott hívókat mutatja.</string>
+    <string name="tour_phone_dial">Tárcsázás: nagy számbillentyűzet, a szám beütése után a Hívás gomb.</string>
+    <string name="tour_phone_back">VISSZA: minden képernyőről a kezdőlapra visz.</string>
+    <string name="tour_home_messages">Üzenetek: SMS és képes üzenet (MMS). Nézzük meg!</string>
+    <string name="tour_messages_list">Itt jelennek meg az új üzenetek. Koppintásra nagy betűvel olvasható.</string>
+    <string name="tour_messages_chats">Csevegések: az üzenetek személyenként, a régiekkel együtt.</string>
+    <string name="tour_messages_compose">Üzenet küldés: címzett, kész mondat vagy saját szöveg, és képet is lehet küldeni.</string>
+    <string name="tour_home_flash">Zseblámpa: a bemutatóhoz bekapcsoltuk. Próbálja ki — koppintson rá!</string>
+    <string name="tour_home_camera">Kamera: próbálja ki — koppintson rá! (Vagy a Tovább gombbal is odamegyünk.)</string>
+    <string name="tour_camera_shutter">Fénykép: koppintson a nagy gombra. Fent válthat videóra, a vaku gomb Auto, Ki, Be.</string>
+    <string name="tour_camera_gallery">Galéria: itt látszanak a képek és videók; nagyítani a csúszkával lehet.</string>
+    <string name="tour_tip_case">Tipp: használjon átalakított tokot, ami eltakarja a bekapcsológombot. A launcher a telefonon belül mindent lezár, de a bekapcsológombot egyetlen alkalmazás sem tudja letiltani — egy véletlen hosszú nyomás kikapcsolhatja a telefont.</string>
+    <string name="tour_tip_charger" formatted="false">Tipp: tartsa a telefont töltőn, például egy asztali töltőállványban. A töltést a felső sávban egy konnektor jelzi. 15% alatt piros „Töltsd fel!” figyelmeztet — töltés közben ez nem jelenik meg.</string>
+    <string name="tour_tip_speed_dial">Rádiós gyorshívó: egy nyakba akasztható vagy falra tehető gomb. Megnyomva a telefon felhív valakit, SOS-t indít, vagy üzenetet küld — akkor is, ha a telefon messze van. Beállítás: gondozói mód → Beállítások → Rádiós gombok.</string>
+    <string name="tour_more_info">További információ:</string>
+    <string name="tour_finish">Maradjon a zseblámpa és a Kamera csempe a kezdőlapon? (A kamera később a Kezdőlap szerkesztésében bármikor újra felvehető.)</string>
+    <string name="tour_settings">Végül nézze meg a Beállításokat! Ezek gondozói módban érhetők el — most bekapcsoltuk. Koppintson a fogaskerékre: ezzel véget ér a bemutató.</string>
+
+    <string-array name="quick_texts">
+        <item>Hívj fel, kérlek!</item>
+        <item>Minden rendben, ne aggódj.</item>
+        <item>Megjöttem, itthon vagyok.</item>
+        <item>Köszönöm szépen!</item>
+        <item>Nem érek rá most, később hívlak.</item>
+    </string-array>
+    <!-- Sajat billentyuzet: vedett modban a rendszere nem jon elo. -->
+    <string name="keyboard_space">SZÓKÖZ</string>
+    <string name="keyboard_caps">NAGY</string>
+    <string name="keyboard_signs" translatable="false">123</string>
+    <string name="keyboard_letters" translatable="false">ABC</string>
+    <string name="keyboard_backspace" translatable="false">⌫</string>
+    <string name="keyboard_done">KÉSZ</string>
+    <string name="keyboard_empty_hint">Írja be a szöveget…</string>
+    <string name="keyboard_name_title">Név</string>
+    <string name="messages_write_title">Üzenet · %1$s</string>
+    <!-- A beirt szoveg vegen villogo helyett egy egyszeru jel: hova ir tovabb. -->
+    <string name="keyboard_cursor" translatable="false">%1$s|</string>
+
+    <!-- Szerkesztheto kezdolap es feherlista -->
+    <string name="home_page_prev">▲ Előző</string>
+    <string name="home_page_next">Következő ▼</string>
+    <string name="home_page_label">%1$d/%2$d</string>
+    <string name="home_edit">Kezdőlap szerkesztése</string>
+    <string name="home_gallery">Galéria</string>
+    <string name="home_flash">Zseblámpa</string>
+    <string name="home_empty">Üres kezdőlap. Admin módban a ceruzával adhat hozzá gombot.</string>
+    <string name="home_bar_back">Vissza</string>
+    <string name="home_bar_home">Kezdőlap</string>
+    <string name="app_launch_failed">Ez az alkalmazás nem indítható. Lehet, hogy törölték.</string>
+    <string name="edit_title">Kezdőlap</string>
+    <string name="edit_hint">Hosszan nyomva fogja meg és húzza a sorrendhez. Koppintás: szerkesztés.</string>
+    <string name="edit_add">+ Új gomb</string>
+    <string name="edit_rows">Sorok egy oldalon: %1$d</string>
+    <string name="edit_allowed">Engedélyezett alkalmazások</string>
+    <string name="edit_reset">Alap kezdőlap visszaállítása</string>
+    <string name="edit_reset_confirm">Visszaállítja az alap kezdőlapot (Segítség, Kamera, Telefon, Üzenetek)? A saját gombok törlődnek.</string>
+    <string name="edit_width_full">teljes széles</string>
+    <string name="edit_width_half">fél széles</string>
+    <string name="tile_title">Gomb szerkesztése</string>
+    <string name="tile_label">Felirat: %1$s</string>
+    <string name="tile_label_input">Gomb felirata</string>
+    <string name="tile_width">Méret: %1$s</string>
+    <string name="tile_color">Szín</string>
+    <string name="tile_delete">Gomb törlése</string>
+    <string name="tile_delete_confirm">Törli ezt a gombot a kezdőlapról?</string>
+    <string name="tile_add_title">Mit tegyünk a kezdőlapra?</string>
+    <string name="tile_add_app">Alkalmazás…</string>
+    <string name="tile_add_contact">Gyorshívó (névjegy)…</string>
+    <string name="tile_contact_pick">Kit hívjon a gomb?</string>
+    <string name="apps_pick_title">Alkalmazás választása</string>
+    <string name="apps_allowed_title">Engedélyezett alkalmazások</string>
+    <string name="apps_allowed_hint">Ezeket a kezdőlapon lévő gombok nélkül is megnyithatja a telefon (pl. ha egy app egy másikat indít). Ami gombként a kezdőlapon van, az mindig engedélyezett.</string>
+    <string name="apps_on_home">a kezdőlapon</string>
+    <string name="apps_none">Nincs felvehető alkalmazás.</string>
+    <string name="ok">Rendben</string>
+    <string name="cancel">Mégse</string>
+    <string name="done">Kész</string>
+    <string name="color_red">Piros</string>
+    <string name="color_green">Zöld</string>
+    <string name="color_blue">Kék</string>
+    <string name="color_amber">Sárga</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_teal">Türkiz</string>
+    <string name="color_gray">Szürke</string>
+
+    <!-- Rádió: takarékos figyelés -->
+    <string name="settings_radio_saving">Takarékos rádió-figyelés</string>
+    <string name="settings_radio_saving_hint">Kevesebb akkuhasználat. Mély alvásban a gomb néhány másodperccel később reagálhat, és a hídnak új firmware kell hozzá. Kikapcsolva a legmegbízhatóbb.</string>
+
+    <!-- Riasztások -->
+    <string name="alerts_title">Riasztások</string>
+    <string name="alerts_group_hint">Gondozók értesítése: akku, töltő, rádiós híd, SOS…</string>
+    <string name="alerts_enabled">Riasztások küldése</string>
+    <string name="alerts_enabled_hint">A bekapcsolt eseményekről a gondozók üzenetet kapnak</string>
+    <string name="alerts_no_recipient">Még nincs gondozó — vegyen fel egyet lent</string>
+    <string name="alerts_caregiver">Gondozó</string>
+    <string name="alerts_caregiver_add">+ Gondozó hozzáadása</string>
+    <string name="alerts_caregiver_unnamed">Névtelen gondozó</string>
+    <string name="alerts_caregiver_off">Kikapcsolva</string>
+    <string name="alerts_caregiver_incomplete">Hiányzik a telefonszám vagy a Telegram chat ID</string>
+    <string name="alerts_caregiver_name">Gondozó neve</string>
+    <string name="alerts_caregiver_enabled">Kapjon üzenetet</string>
+    <string name="alerts_caregiver_phone">Telefonszám (SMS)</string>
+    <string name="alerts_caregiver_chat">Telegram chat ID</string>
+    <string name="alerts_caregiver_delete">Gondozó törlése</string>
+    <string name="alerts_not_set">Nincs megadva</string>
+    <string name="alerts_events">Események</string>
+    <string name="alerts_events_count">%1$d / %2$d bekapcsolva</string>
+    <string name="alerts_needs_firmware">új híd-firmware kell</string>
+    <string name="alerts_compact">Kompakt üzenet</string>
+    <string name="alerts_compact_hint">Rövid kód a teljes mondat helyett.\nKompakt: %1$s\nNormál: %2$s</string>
+    <string name="alerts_device_name">A telefon neve az üzenetben</string>
+    <string name="alerts_device_name_none">Nincs (pl. „Nagyi”, ha több telefont figyel)</string>
+    <string name="alerts_battery_low">„Merül” küszöb (%)</string>
+    <string name="alerts_battery_critical">„Majdnem lemerült” küszöb (%)</string>
+    <string name="alerts_test">Próbaüzenet küldése</string>
+    <string name="alerts_test_hint">Minden gondozó megkapja — így látszik, hogy minden csatorna működik</string>
+    <string name="alerts_test_sent">Próbaüzenet elküldve</string>
+    <string name="alerts_last">Utolsó: %1$s — %2$d / %3$d címzettnek ment el</string>
+    <string name="alerts_bad_value">Érvénytelen érték — nem mentettük</string>
+    <string name="alerts_telegram_token">Telegram bot token</string>
+    <string name="alerts_telegram_token_hint">A @BotFather adja. Csak ezen a telefonon tárolódik.</string>
+    <string name="alerts_mqtt">MQTT</string>
+    <string name="alerts_mqtt_hint">Üzenet egy MQTT brókerre (pl. Home Assistant). Internet vagy helyi hálózat kell hozzá.</string>
+    <string name="alerts_mqtt_host">Bróker címe</string>
+    <string name="alerts_mqtt_port">Port</string>
+    <string name="alerts_mqtt_tls">Titkosított kapcsolat (TLS)</string>
+    <string name="alerts_mqtt_tls_hint">Nyilvános brókernél kapcsolja be (szokásos port: 8883)</string>
+    <string name="alerts_mqtt_user">Felhasználónév</string>
+    <string name="alerts_mqtt_pass">Jelszó</string>
+    <string name="alerts_mqtt_topic">Téma (topic)</string>
+    <string name="alerts_mqtt_retain">Utolsó üzenet megtartása (retain)</string>
+    <string name="alerts_mqtt_retain_hint">A később csatlakozó is látja a legutóbbi riasztást</string>
+
+    <!-- Őrző: csíkok és alsó sáv -->
+    <string name="settings_top_strip">Felső takaró csík</string>
+    <string name="settings_top_strip_hint">Az értesítési sáv nem húzható le</string>
+    <string name="settings_bottom_bar_off">Alsó sáv: nincs</string>
+    <string name="settings_bottom_bar_off_hint">A telefon saját gombjai (◁ ○ □) látszanak és működnek</string>
+    <string name="settings_bottom_bar_thin">Alsó sáv: vékony</string>
+    <string name="settings_bottom_bar_thin_hint">Vissza / Kezdőlap a gombsáv helyén, más alkalmazásban — semmit nem takar ki</string>
+    <string name="settings_bottom_bar_large">Alsó sáv: nagy</string>
+    <string name="settings_bottom_bar_large_hint">Óriási Vissza / Kezdőlap más alkalmazásban — az alkalmazás aljából kitakar</string>
+
+    <!-- Riasztások: menüpontok -->
+    <string name="alerts_caregivers">Gondozók</string>
+    <string name="alerts_caregivers_none">Még nincs gondozó</string>
+    <string name="alerts_caregiver_enabled_hint">Kikapcsolva most nem kap üzenetet</string>
+    <string name="alerts_chat_entry">Telegram chat: %1$s</string>
+    <string name="alerts_chat_remove_hint">Koppints rá az eltávolításhoz</string>
+    <string name="alerts_chat_find">Telegram chat keresése</string>
+    <string name="alerts_chat_find_hint">A gondozó írjon egy üzenetet a botnak, és itt kiválasztható</string>
+    <string name="alerts_chat_need_token">Előbb add meg a bot tokenjét (Telegram menüpont)</string>
+    <string name="alerts_chat_manual">Chat ID kézzel</string>
+    <string name="alerts_chat_none">Senki nem írt még a botnak</string>
+    <string name="alerts_chat_none_hint">A gondozó küldjön a botnak egy tetszőleges üzenetet, aztán Frissítés</string>
+    <string name="alerts_code">Kód: %1$s</string>
+    <string name="alerts_delivery_auto">Kézbesítés: interneten, ha nem megy, SMS</string>
+    <string name="alerts_delivery_auto_hint">Telegramon minden chat ID-ra; ha egyik sem ment át, SMS</string>
+    <string name="alerts_delivery_sms">Kézbesítés: csak SMS</string>
+    <string name="alerts_delivery_sms_hint">Internet nélkül is megy, de üzenetenként díjköteles lehet</string>
+    <string name="alerts_delivery_all">Kézbesítés: Telegram ÉS SMS is</string>
+    <string name="alerts_delivery_all_hint">Mindenhova megy, amit megadtál</string>
+    <string name="alerts_format">Üzenet formája</string>
+    <string name="alerts_loading">Betöltés…</string>
+    <string name="alerts_mqtt_enabled">MQTT küldés</string>
+    <string name="alerts_no_network">Nincs internet, vagy a szerver nem válaszol</string>
+    <string name="alerts_off">Kikapcsolva</string>
+    <string name="alerts_optional">Nem kötelező</string>
+    <string name="alerts_ready">Beállítva</string>
+    <string name="alerts_refresh">Frissítés</string>
+    <string name="alerts_telegram">Telegram</string>
+    <string name="alerts_telegram_bad_token">A token hibás</string>
+    <string name="alerts_telegram_bot">Bot: %1$s</string>
+    <string name="alerts_telegram_check">Token ellenőrzése</string>
+    <string name="alerts_telegram_check_hint">Megnézi, él-e a bot</string>
+    <string name="alerts_telegram_find">Kik írtak a botnak</string>
+    <string name="alerts_telegram_howto">Hogyan kapok tokent?</string>
+    <string name="alerts_telegram_howto_hint">Telegramon írj a @BotFather-nek: /newbot. A kapott tokent írd be fent. A gondozók a botnak írva kapnak chat ID-t.</string>
+
+    <!-- Rádiós híd beállításai -->
+    <string name="bridge_title">Híd beállításai</string>
+    <string name="bridge_status">Állapot</string>
+    <string name="bridge_status_online">Állapot: elérhető</string>
+    <string name="bridge_status_offline">Nem válaszol. Koppints a frissítéshez.</string>
+    <string name="bridge_status_v1">Régi firmware: csak a kódokat küldi, nem állítható. Töltsd fel az új firmware-t.</string>
+    <string name="bridge_status_sta">Wi-Fi: %1$s (%2$d dBm)</string>
+    <string name="bridge_status_ap">Saját hálózat: %1$s</string>
+    <string name="bridge_defaults_short">GYÁRI BEÁLLÍTÁS!</string>
+    <string name="bridge_discover">Híd keresése a hálózaton</string>
+    <string name="bridge_discover_hint">A telefon legyen a híd Wi-Fi-jén (alapból RF-Bridge) vagy ugyanazon az otthoni hálózaton</string>
+    <string name="bridge_searching">Keresés…</string>
+    <string name="bridge_none_found">Nem található híd</string>
+    <string name="bridge_none_found_hint">Be van kapcsolva? Ugyanazon a Wi-Fi-n van a telefon?</string>
+    <string name="bridge_found">Talált híd: %1$s</string>
+    <string name="bridge_picked">A híd címe: %1$s</string>
+    <string name="bridge_password_known">A híd mostani jelszava</string>
+    <string name="bridge_password_factory">Gyári (rfbridge123)</string>
+    <string name="bridge_password_custom">Saját jelszó beállítva</string>
+    <string name="bridge_web_title">Híd beállító oldala</string>
+    <string name="bridge_web_open">Beállító oldal megnyitása</string>
+    <string name="bridge_web_open_hint">Router hálózat, a saját hálózat neve, a híd neve, admin jelszó — mint egy routernél. A telefon magától belép.</string>
+    <string name="bridge_web_loading">Kapcsolódás a hídhoz (%1$s)…</string>
+    <string name="bridge_web_unreachable">A híd nem érhető el.\n\nA telefon legyen a híd Wi-Fi-jén (alapból RF-Bridge) vagy ugyanazon az otthoni hálózaton, és a híd legyen bekapcsolva.\n\nA Vissza után a „Híd keresése” segít.</string>
+    <string name="bridge_web_wrong_password">A telefon által tudott jelszó nem jó. Írd be a híd mostani jelszavát.</string>
+
+    <!-- Rádiós gomb: szerkesztés -->
+    <string name="radio_modify_hint">A feladat részletei: címzettek, szöveg, szám, alkalmazás</string>
+    <string name="radio_other_task">MÁS FELADAT</string>
+    <string name="radio_other_task_hint">Új szerep a gombnak — a mostani teljesen lecserélődik</string>
+    <string name="radio_replace_hint">Válassz új feladatot. A mostani teljesen lecserélődik.</string>
+    <string name="radio_edit_hint">Koppints arra, amit módosítanál. Minden változás azonnal mentődik.</string>
+    <string name="radio_task">Feladat: %1$s</string>
+    <string name="radio_calls">Hívja: %1$s</string>
+    <string name="radio_tap_to_change">Koppints a cseréhez</string>
+    <string name="radio_done">KÉSZ</string>
+    <string name="radio_delete_hint">A gomb minden beállítása törlődik</string>
+    <string name="radio_message_text">Az üzenet szövege</string>
+    <string name="radio_message_text_none">Még nincs megadva — koppints ide</string>
+    <string name="radio_recipient_sms">SMS: %1$s</string>
+    <string name="radio_recipient_telegram">Telegram: %1$s</string>
+    <string name="radio_recipient_remove">%1$s · koppints az eltávolításhoz</string>
+    <string name="radio_add_sms">+ SMS-címzett hozzáadása</string>
+    <string name="radio_add_telegram">+ Telegram chat hozzáadása</string>
+    <string name="radio_telegram_needs_token">A küldéshez a Riasztások → Telegram alatt add meg a bot tokenjét</string>
+    <string name="radio_mqtt">MQTT-re is</string>
+    <string name="radio_mqtt_hint">A riasztások MQTT-beállításával megy</string>
+    <string name="radio_mqtt_needs_setup">A küldéshez a Riasztások → MQTT alatt állítsd be a brókert</string>
+    <string name="radio_missing_both">Még hiányzik: az üzenet szövege és legalább egy címzett</string>
+    <string name="radio_missing_text">Még hiányzik: az üzenet szövege</string>
+    <string name="radio_missing_recipient">Még hiányzik: legalább egy címzett</string>
+    <string name="radio_pick_chat">Melyik Telegram chatre menjen?</string>
+    <string name="radio_chat_manual_hint">Szám (csoportnál mínusszal), vagy @csatornanév</string>
+    <string name="radio_back_to_edit">← Vissza a szerkesztéshez</string>
+    <string name="bridge_warning_home">⚠ A rádiós híd gyári beállításon van. Gondozó: koppints ide (PIN kell).</string>
+    <string name="settings_back_home">Vissza sáv: mindig a kezdőképernyőre</string>
+    <string name="settings_back_home_hint">Kikapcsolva a Vissza egy lépést lép vissza. Bekapcsolva egy lépés vissza a cím melletti kis ‹ nyíllal megy.</string>
+    <string name="title_back_one_step">Egy lépés vissza</string>
+    <string name="settings_bridge_enabled">Rádiós híd használata</string>
+    <string name="settings_bridge_enabled_hint">Kikapcsolva a launcher nem keresi a hidat, és semmi nem jelez miatta. Bekapcsolva, ha a híd nem érhető el, a felső sávban piros felkiáltójeles híd-ikon látszik.</string>
+    <string name="status_bridge_missing">A rádiós híd nem érhető el</string>
+</resources>

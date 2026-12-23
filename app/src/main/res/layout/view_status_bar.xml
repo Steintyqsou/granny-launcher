@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/status_h_padding"
+    android:paddingTop="16dp"
+    android:paddingEnd="@dimen/status_h_padding"
+    android:paddingBottom="6dp">
+
+    <TextView
+        android:id="@+id/status_clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_muted"
+        android:textSize="@dimen/status_size"
+        android:textStyle="bold"
+        tools:text="16:11" />
+
+    <!-- Kitolto: a szazalek jobbra kerul, es a villa kozvetlenul elotte all
+         (a szoveg melletti ikon a mezo szelere tapadna, ha az nyujtva lenne). -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Rádiós híd: csak ha be van kapcsolva, és nem érhető el. -->
+    <ImageView
+        android:id="@+id/status_bridge"
+        android:layout_width="@dimen/status_icon_size"
+        android:layout_height="@dimen/status_icon_size"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="@string/status_bridge_missing"
+        android:src="@drawable/ic_bridge_missing"
+        android:visibility="gone" />
+
+    <!-- Wi-Fi: csak ha a telefon Wi-Fire csatlakozik. -->
+    <ImageView
+        android:id="@+id/status_wifi"
+        android:layout_width="@dimen/status_icon_size"
+        android:layout_height="@dimen/status_icon_size"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="@string/status_wifi"
+        android:visibility="gone" />
+
+    <!-- Mobil terero: negy palcika. SIM nelkul nem latszik. -->
+    <ImageView
+        android:id="@+id/status_signal"
+        android:layout_width="@dimen/status_icon_size"
+        android:layout_height="@dimen/status_icon_size"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="12dp"
+        android:contentDescription="@string/status_signal"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/status_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_muted"
+        android:textSize="@dimen/status_size"
+        android:textStyle="bold"
+        tools:text="84%" />
+
+</LinearLayout>

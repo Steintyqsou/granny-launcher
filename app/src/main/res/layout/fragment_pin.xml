@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:clickable="true"
+    android:fitsSystemWindows="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/screen_h_padding"
+    android:paddingTop="26dp"
+    android:paddingEnd="@dimen/screen_h_padding"
+    android:paddingBottom="22dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:text="@string/pin_title"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/pin_title_text" />
+
+    <TextView
+        android:id="@+id/pin_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:minHeight="30dp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_secondary"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        tools:text="Adja meg a PIN kódot" />
+
+    <TextView
+        android:id="@+id/pin_mask"
+        android:layout_width="match_parent"
+        android:layout_height="74dp"
+        android:layout_marginTop="14dp"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:letterSpacing="0.3"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/pin_mask_text"
+        tools:text="••__" />
+
+    <GridLayout
+        android:id="@+id/pin_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"
+        android:columnCount="3"
+        android:rowCount="4" />
+
+    <TextView
+        android:id="@+id/pin_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="88dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_pin_cancel"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:text="@string/settings_cancel"
+        android:textColor="@color/text_soft"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+</LinearLayout>

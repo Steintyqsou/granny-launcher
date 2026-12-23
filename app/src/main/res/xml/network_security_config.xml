@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A rádiós híd beállító oldala helyi hálózaton, sima HTTP-n megy (egy ESP8266
+  nem tud tanúsítványt). Az app minden internetes forgalma (Telegram) HTTPS,
+  az MQTT saját socketen megy - erre ez nem hat.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

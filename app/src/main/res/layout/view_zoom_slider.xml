@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nagyito csuszka: bal vegen 1x, jobb vegen 5x. Kamera, kepnezo, videolejatszo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        style="@style/SliderLabel"
+        android:text="@string/zoom_min" />
+
+    <SeekBar
+        android:id="@+id/zoom"
+        style="@style/BigSlider"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/zoom_label"
+        android:max="100" />
+
+    <TextView
+        style="@style/SliderLabel"
+        android:text="@string/zoom_max" />
+</LinearLayout>

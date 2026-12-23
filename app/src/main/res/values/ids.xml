@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      A kezdolap csempeit kodbol rakjuk ki (HomeLayout). A bemutato (Tour) es a
+      tesztek ezekkel az azonositokkal talaljak meg oket - a fajta szerinti
+      elso csempe kapja.
+    -->
+    <item name="sos_button" type="id" />
+    <item name="phone_button" type="id" />
+    <item name="messages_button" type="id" />
+    <item name="camera_button" type="id" />
+    <item name="gallery_tile" type="id" />
+    <item name="flash_tile" type="id" />
+    <item name="edit_icon" type="id" />
+    <item name="edit_label" type="id" />
+    <item name="edit_sub" type="id" />
+    <item name="edit_handle" type="id" />
+</resources>

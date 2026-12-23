@@ -1,0 +1,124 @@
+<resources>
+    <!-- A launcher mindig sotet: a design fekete alapra epul, es a rendszer
+         vilagos temaja nem irhatja felul. -->
+    <style name="Theme.GrannyLauncher" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorPrimary">@color/phone</item>
+        <item name="colorOnPrimary">@color/phone_on</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+    <!-- A parbeszedablak is sotet marad: vilagos temaju dialogus a fekete
+         launcher kozepen elvakito, es a nagyi nem tudja elolvasni. -->
+    <style name="LauncherDialog" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="android:background">@color/surface</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <!--
+          A gombok szinet a Material dialogus a colorPrimary-bol veszi, nem a
+          colorAccent-bol: enelkul a beepitett lila latszik a fekete launcher
+          kozepen.
+        -->
+        <item name="colorPrimary">@color/phone</item>
+        <item name="colorAccent">@color/phone</item>
+        <item name="android:textSize">24sp</item>
+        <item name="buttonBarPositiveButtonStyle">@style/LauncherDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/LauncherDialogButton</item>
+        <item name="android:windowTitleStyle">@style/LauncherDialogTitle</item>
+    </style>
+
+    <style name="LauncherDialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/phone</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:minHeight">64dp</item>
+    </style>
+
+    <style name="LauncherDialogTitle" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="PhoneTab">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_tab_off</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">@dimen/tab_v_padding</item>
+        <item name="android:paddingBottom">@dimen/tab_v_padding</item>
+        <item name="android:textColor">@color/text_soft</item>
+        <item name="android:textSize">@dimen/tab_text</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Nagy csuszka (zoom, video ideje): vastag sav, nagy fogantyu, bo erintesi terulet. -->
+    <style name="BigSlider">
+        <item name="android:layout_height">64dp</item>
+        <item name="android:minHeight">16dp</item>
+        <item name="android:maxHeight">16dp</item>
+        <item name="android:progressDrawable">@drawable/slider_track</item>
+        <item name="android:thumb">@drawable/slider_thumb</item>
+        <item name="android:splitTrack">false</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+    </style>
+
+    <!-- A csuszka ket vegen a jel (pl. kis es nagy nagyito). -->
+    <style name="SliderLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textColor">@color/text_soft</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <!-- Nevjegykezelo: felirat es koppinthato "mezo". -->
+    <style name="EditorLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EditorField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">84dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="LockCorner">
+        <item name="android:layout_width">@dimen/lock_corner</item>
+        <item name="android:layout_height">@dimen/lock_corner</item>
+        <item name="android:layout_margin">@dimen/lock_corner_margin</item>
+        <item name="android:background">@drawable/bg_lock_corner</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/lock_corner_text</item>
+    </style>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Abra a bevezetohoz: a telefon, rajta a kezdolap orajaval; az oran egy ujjbegy
+  a nyomva tartas koreivel, mellette egy stopper (3 masodperc), lent a PIN
+  negy pottye.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="220dp"
+    android:viewportWidth="120" android:viewportHeight="120">
+    <!-- telefon -->
+    <path android:strokeColor="#FFCFD5DA" android:strokeWidth="3" android:fillColor="#FF121517"
+        android:pathData="M38,6 h44 a8,8 0 0 1 8,8 v92 a8,8 0 0 1 -8,8 h-44 a8,8 0 0 1 -8,-8 v-92 a8,8 0 0 1 8,-8 z" />
+    <!-- az ora szamjegyei helyett ket vastag csik, mint a kezdolapon -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M40,22 h16 v10 h-16 z M60,22 h16 v10 h-16 z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M57,24 h2 v2 h-2 z M57,28 h2 v2 h-2 z" />
+    <!-- a kezdolap harom gombja halványan -->
+    <path android:fillColor="#FF2A0D0D" android:strokeColor="#FFFF4B3E" android:strokeWidth="1.5"
+        android:pathData="M38,50 h44 v16 h-44 z" />
+    <path android:fillColor="#FF0F2418" android:strokeColor="#FF2FBE5F" android:strokeWidth="1.5"
+        android:pathData="M38,70 h44 v16 h-44 z" />
+    <path android:fillColor="#FF101C2E" android:strokeColor="#FF4D9DFF" android:strokeWidth="1.5"
+        android:pathData="M38,90 h44 v16 h-44 z" />
+    <!-- nyomva tartas: korok az oran -->
+    <path android:strokeColor="#FFFFD23F" android:strokeWidth="2" android:fillColor="#00000000"
+        android:pathData="M58,27 m-14,0 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0" />
+    <path android:strokeColor="#80FFD23F" android:strokeWidth="2" android:fillColor="#00000000"
+        android:pathData="M58,27 m-20,0 a20,20 0 1 0 40,0 a20,20 0 1 0 -40,0" />
+    <!-- ujjbegy -->
+    <path android:fillColor="#FFFFD23F" android:pathData="M58,27 m-6,0 a6,6 0 1 0 12,0 a6,6 0 1 0 -12,0" />
+    <!-- stopper: 3 mp -->
+    <path android:strokeColor="#FFFFD23F" android:strokeWidth="2.5" android:fillColor="#00000000"
+        android:pathData="M104,30 m-11,0 a11,11 0 1 0 22,0 a11,11 0 1 0 -22,0 M104,30 v-6 M104,30 l5,3 M101,15 h6" />
+    <!-- PIN: negy potty -->
+    <path android:fillColor="#FFCFD5DA"
+        android:pathData="M8,98 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M17,98 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M8,108 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M17,108 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0" />
+</vector>

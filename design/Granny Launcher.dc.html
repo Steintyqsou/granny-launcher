@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{{const n=new URLSearchParams(location.search).get("theme");if(n==="light"||n==="dark"){document.documentElement.dataset.theme=n}}{if(new URLSearchParams(location.search).get("_omthumb")==="1"){const n=(f)=>{const g=f.focus;if(!g)return;f.focus=function(h){g.call(this,{...h,preventScroll:true})}};n(HTMLElement.prototype);n(SVGElement.prototype);if(typeof MathMLElement!=="undefined"){n(MathMLElement.prototype)}const d=(f)=>{f.removeAttribute("autofocus");f.inert=true;if(!(f instanceof HTMLElement))f.removeAttribute("tabindex")};const p=(f)=>{if(f.hasAttribute("autofocus"))d(f);for(const g of f.querySelectorAll("[autofocus]")){d(g)}};p(document.documentElement);new MutationObserver((f)=>{for(const g of f){for(const h of g.addedNodes){if(h.nodeType===1)p(h)}}}).observe(document,{childList:true,subtree:true})}}{const n=()=>{try{if(document.querySelector('meta[name="color-scheme"]'))return;const d=getComputedStyle(document.documentElement).getPropertyValue("color-scheme").trim();if(d&&d!=="normal")return;const p=(y)=>{if(!y)return null;const m=getComputedStyle(y).backgroundColor.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/);if(!m)return null;const w=m[4]==null?1:parseFloat(m[4])/(m[4].endsWith("%")?100:1);if(w<0.99)return null;return[+m[1],+m[2],+m[3]]};const f=p(document.body)||p(document.documentElement);if(!f)return;const g=(y)=>{const m=y/255;return m<=0.04045?m/12.92:((m+0.055)/1.055)**2.4};const h=0.2126*g(f[0])+0.7152*g(f[1])+0.0722*g(f[2]);document.documentElement.style.setProperty("color-scheme",h<0.4?"dark":"light")}catch{}};if(document.readyState==="complete")n();else window.addEventListener("load",n)}var I=[];var B=false;var K=false;var C=()=>{};if(K===true){try{const n=setTimeout.bind(window);const d=1e4;const p=15;const f=1e4;const g=120000;const h=200;const y=(o)=>{try{let r;if(typeof o==="string")r=o;else if(o instanceof URL)r=o.href;else if(typeof Request!=="undefined"&&o instanceof Request)r=o.url;else return null;if(!r)return null;const l=document.baseURI;const i=new URL(r,l);if(i.protocol!=="http:"&&i.protocol!=="https:")return null;if(i.origin!==new URL(l).origin)return null;return i.origin+i.pathname}catch{return null}};const m=new Map;const w=(o)=>{let r=m.get(o);if(!r){if(m.size>=h){const l=m.keys().next().value;if(l!==undefined)m.delete(l)}r={fails:[],until:0,cooldown:f,hard:false};m.set(o,r)}return r};const R=(o)=>{const r=m.get(o);return r!==undefined&&r.until>Date.now()};const O=(o,r)=>{const l=Date.now();const i=w(o);if(r)i.hard=true;if(i.until>l)return;i.fails.push(l);while(i.fails.length>0&&i.fails[0]<=l-d)i.fails.shift();if(i.fails.length>=p){i.until=l+i.cooldown;if(i.hard)i.cooldown=Math.min(i.cooldown*2,g);i.fails.length=0;try{n(()=>{try{S(true)}catch{}},i.until-l+100)}catch{}console.warn("[omelette] asset circuit breaker: pausing requests to "+o+" for "+Math.round((i.until-l)/1000)+"s after "+p+" failures in "+d/1000+"s")}};const e=(o)=>{m.delete(o)};const t=100;const a=new WeakMap;const u=new Set;let s=null;const S=(o)=>{for(const r of Array.from(u)){try{const l=a.get(r);if(l===undefined){u.delete(r);continue}if(o){const i=y(l);if(i!==null&&R(i))continue}a.delete(r);u.delete(r);if(s!==null)s.call(r,l)}catch{}}};C=()=>{try{m.clear();S(false)}catch{}};document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")C()});const _=window.fetch;if(typeof _==="function"){const o=function(...r){let l=null;try{l=y(r[0])}catch{}if(l!==null&&R(l)){let c;try{if(r[1]&&r[1].signal!==undefined){c=r[1].signal||undefined}else if(typeof Request!=="undefined"&&r[0]instanceof Request){c=r[0].signal||undefined}}catch{c=undefined}return new Promise((k,b)=>{const E=()=>{try{return c.reason!==undefined?c.reason:new DOMException("The operation was aborted.","AbortError")}catch{return new DOMException("The operation was aborted.","AbortError")}};try{if(c&&c.aborted){b(E());return}}catch{}let T=false;const j=()=>{if(T)return;T=true;b(E())};try{if(c)c.addEventListener("abort",j,{once:true})}catch{}n(()=>{if(T)return;T=true;try{if(c)c.removeEventListener("abort",j)}catch{}let L;try{L=new Response(null,{status:429,statusText:"Too Many Requests",headers:{"Retry-After":"10"}})}catch{L={ok:false,status:429}}k(L)},250)})}const i=_.apply(window,r);if(l!==null){const c=l;i.then((k)=>{try{if(k.ok)e(c);else if(k.status===401||k.status===403||k.status===404||k.status===429){O(c,k.status!==404)}}catch{}},()=>{})}return i};window.fetch=o}const v=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");if(v!==undefined&&v.set!==undefined&&v.get!==undefined){const o=v.set;s=o;Object.defineProperty(HTMLImageElement.prototype,"src",{configurable:true,enumerable:v.enumerable,get:v.get,set(r){const l=`${r}`;try{const i=y(l);if(i!==null&&R(i)){a.set(this,l);if(u.size<t)u.add(this);return}}catch{}try{a.delete(this);u.delete(this)}catch{}o.call(this,l)}})}try{const o=HTMLImageElement.prototype.setAttribute;HTMLImageElement.prototype.setAttribute=function(r,l){if(arguments.length<2){o.apply(this,arguments);return}if(typeof r==="string"&&r.toLowerCase()==="src"){const i=`${l}`;try{const c=y(i);if(c!==null&&R(c)){a.set(this,i);if(u.size<t)u.add(this);return}a.delete(this);u.delete(this)}catch{}o.call(this,r,i);return}o.call(this,r,l)}}catch{}window.addEventListener("error",(o)=>{try{const r=o.target;if(r instanceof HTMLImageElement){const l=y(r.currentSrc||r.src||"");if(l!==null)O(l,true)}}catch{}},true);window.addEventListener("load",(o)=>{try{const r=o.target;if(r instanceof HTMLImageElement){const l=y(r.currentSrc||r.src||"");if(l!==null)e(l);const i=a.get(r);if(i!==undefined){let c=false;try{c=new URL(i,document.baseURI).href===new URL(r.currentSrc||r.src||"",document.baseURI).href}catch{c=false}if(c){a.delete(r);u.delete(r)}}}}catch{}},true)}catch{}}var J=30000;var G=3000;document.addEventListener("DOMContentLoaded",()=>{const n=window.Babel;const d="om-src-id";if(n&&n.registerPlugin&&!(n.availablePlugins&&n.availablePlugins[d])){n.registerPlugin(d,({types:h})=>({visitor:{JSXOpeningElement(y,m){const w=y.node;if(w.name&&w.name.type==="JSXMemberExpression")return;for(let t=0;t<w.attributes.length;t++){const a=w.attributes[t];if(a.type==="JSXAttribute"&&a.name&&a.name.name==="data-om-id")return}const R=m.file&&m.file.opts&&m.file.opts.filename||"?";const O=w.loc&&w.loc.start;const e=`jsx:${R}:${w.start??0}:${O?O.line:0}:${O?O.column+1:0}`;w.attributes.push(h.jsxAttribute(h.jsxIdentifier("data-om-id"),h.stringLiteral(e)))}}}))}const p="om-text-extract";let f=false;if(B&&n&&n.registerPlugin&&!(n.availablePlugins&&n.availablePlugins[p])){const h=window.React;if(h&&h.useSyncExternalStore&&h.createElement){f=true;const y={};const m=new Set;let w=0;window.__omTextO=y;window.__omTextSet=(e)=>{for(const t in e){const a=e[t];if(a==null)delete y[t];else y[t]=a}w++;m.forEach((t)=>t())};const R=(e)=>{m.add(e);return()=>m.delete(e)};const O=()=>w;window.__OmT=function e(t){h.useSyncExternalStore(R,O,O);return h.createElement("span",{"data-om-text":t.i,className:"__om-t"},t.i in y?y[t.i]:t.children)};n.registerPlugin(p,({types:e})=>{const t={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const a={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const u=(o,r)=>e.logicalExpression("??",e.memberExpression(e.logicalExpression("||",e.memberExpression(e.identifier("window"),e.identifier("__omTextO")),e.objectExpression([])),e.stringLiteral(o),true),r);const s=(o)=>o.file&&o.file.opts&&o.file.opts.filename||"?";const S=(o)=>o.file&&o.file.code||"";const _=(o,r)=>{const l=(c)=>c&&c.start!=null&&c.end!=null&&(c.type==="StringLiteral"||c.type==="TemplateLiteral"&&c.expressions.length===0)?[c.start,c.end]:null;const i=l(r);if(i)return i;if(r&&r.type==="Identifier"){const c=o.scope.getBinding(r.name);if(c&&c.constant&&c.path.node.type==="VariableDeclarator"){return l(c.path.node.init)}}return null};const v=(o,r,l)=>{const i=o.node;let c=false;const k=(E,T)=>{c=true;return e.jsxElement(e.jsxOpeningElement(e.jsxIdentifier("__OmT"),[e.jsxAttribute(e.jsxIdentifier("i"),e.stringLiteral(E))],false),e.jsxClosingElement(e.jsxIdentifier("__OmT")),[T],false)};const b=i.children.map((E)=>{if(E.type==="JSXText"){if(E.start==null||E.end==null)return E;const T=l.slice(E.start,E.end);const j=T.length-T.trimStart().length;const L=T.length-T.trimEnd().length;if(j+L>=T.length)return E;return k(`txt:${r}:${E.start+j}:${E.end-L}`,E)}if(E.type==="JSXExpressionContainer"){const T=_(o,E.expression);if(T)return k(`str:${r}:${T[0]}:${T[1]}`,E)}return E});if(c)i.children=b};return{visitor:{JSXOpeningElement(o,r){const l=o.node;const i=s(r);const c={};for(let k=0;k<l.attributes.length;k++){const b=l.attributes[k];if(b.type!=="JSXAttribute"||!b.name)continue;const E=b.name.name;if(!a[E])continue;if(!b.value||b.value.type!=="StringLiteral")continue;if(b.value.start==null||b.value.end==null)continue;const T=`txt:${i}:${b.value.start}:${b.value.end}`;c[E]=T;b.value=e.jsxExpressionContainer(u(T,e.stringLiteral(b.value.value)))}if(Object.keys(c).length){l.attributes.push(e.jsxAttribute(e.jsxIdentifier("data-om-text-attrs"),e.stringLiteral(JSON.stringify(c))))}},JSXElement(o,r){const l=o.node.openingElement;const i=l&&l.name&&l.name.name;if(i==="__OmT")return;if(typeof i==="string"&&t[i])return;v(o,s(r),S(r))},JSXFragment(o,r){v(o,s(r),S(r))}}}})}}const g=f?["transform-react-jsx-source",d,p]:["transform-react-jsx-source",d];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((h,y)=>{const m=h.getAttribute("data-plugins")||"";const w=g.filter((R)=>m.indexOf(R)<0);if(w.length){h.setAttribute("data-plugins",m?`${m},${w.join(",")}`:w.join(","))}if(!h.hasAttribute("data-filename")){h.setAttribute("data-filename",h.getAttribute("src")||`inline-${y}`)}})});var A=window.parent;var U="not editable here — open the project in the Claude Design editor to save";var W=()=>Promise.resolve({persisted:false,noHost:true,reason:U});var H=W;var M="data/storage.json";var z=()=>{try{const n=new URL(document.baseURI);const d=n.pathname.match(/\/projects\/([^/]+)\/serve\//);if(d)return d[1];return n.hostname.split(".")[0]||""}catch{return location.hostname.split(".")[0]||""}};var Z=()=>{try{const n=new URL(document.baseURI);const d=n.pathname.indexOf("/serve/");if(d>=0)return n.origin+n.pathname.slice(0,d+"/serve/".length)+M}catch{}return"./"+M};var x=null;var N=()=>{if(!x){x=fetch(Z(),{cache:"no-store"}).then((n)=>{if(n.ok)return n.text();return n.status===404?"":null}).catch(()=>null).then((n)=>{if(n===null){x=null;return null}const d=new Map;if(!n)return d;let p;try{p=JSON.parse(n)}catch{console.warn("[omelette.storage] "+M+" is not valid JSON; treating the store as unreadable so a save cannot overwrite the "+"hand-edited bytes. Fix the JSON (or delete the file) to re-enable persistence.");x=null;return null}if(p===null||typeof p!=="object"||Array.isArray(p)){console.warn("[omelette.storage] "+M+" doesn't hold a JSON object; treating the store as unreadable so a save cannot "+"overwrite the hand-edited bytes. Make the top level a JSON object to re-enable persistence.");x=null;return null}const f=p;if("data"in f){const g=f.data;if(g===null||typeof g!=="object"||Array.isArray(g)){console.warn("[omelette.storage] "+M+' has a "data" field that is not a JSON object; treating the store as unreadable so a '+'save cannot overwrite the hand-edited bytes. Make "data" a JSON object to re-enable persistence.');x=null;return null}const h=f._meta;const y=h!==null&&typeof h==="object"?h.project:undefined;if(typeof y==="string"&&y!==""&&y!==z())return d;for(const m of Object.keys(g))d.set(m,g[m]);return d}for(const g of Object.keys(f)){if(g!=="_meta")d.set(g,f[g])}return d})}return x};var F=(n)=>H(M,JSON.stringify({_meta:{project:z(),version:1},data:Object.fromEntries(n)},null,2));var D=Promise.resolve();var $=(n)=>{const d=D.then(n);D=d.then(()=>{return},()=>{return});return d};var V=/sk-(?:ant-)?[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|xox[a-z]-[A-Za-z0-9][A-Za-z0-9-]{9,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;var Y=/password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|credential/i;var Q=(n,d,p)=>{if(V.test(d)||Y.test(n)&&typeof p==="string"&&p.length>=8){console.warn('[omelette.storage] the value for "'+n+'" looks like a credential. The storage file is a plaintext project file — visible to '+"everyone with project access and copied when the project is duplicated. Do not store secrets here.")}};var q={persisted:false,reason:"could not load the existing store — not overwriting it"};var X={persisted:false,reason:"stored value changed since a failed read — re-read this key before saving"};var P=new Set;var ee={get:(n)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.get: key must be a string"))}return $(N).then((d)=>{if(d===null){P.add(n);return null}P.delete(n);if(!d.has(n))return null;const p=d.get(n);return p==null?null:JSON.parse(JSON.stringify(p))})},set:(n,d)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.set: key must be a string"))}let p;try{p=JSON.stringify(d)}catch(g){return Promise.reject(new TypeError("storage.set: value must be JSON-serializable ("+String(g)+")"))}if(p===undefined){return Promise.reject(new TypeError("storage.set: value must be JSON-serializable"))}Q(n,p,d);const f=JSON.parse(p);return $(()=>N().then((g)=>{if(g===null)return q;if(P.has(n)){if(g.has(n))return X;P.delete(n)}g.set(n,f);return F(g)}))},delete:(n)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.delete: key must be a string"))}return $(()=>N().then((d)=>{if(d===null)return q;if(P.has(n)){if(d.has(n))return X;P.delete(n)}d.delete(n);return F(d)}))},keys:()=>$(N).then((n)=>n===null?[]:Array.from(n.keys()))};window.omelette={writeFile:(n,d)=>H(n,d).then((p)=>{if(!p.persisted&&!p.noHost){throw new Error(p.reason||"write failed")}}),storage:ee};if(A&&A!==window){const n=(e,t)=>{try{A.postMessage({__omelette_log:true,type:e,data:t},"*")}catch{}};["log","warn","error"].forEach((e)=>{const t=console[e];console[e]=(...a)=>{const u=a.map((s)=>{try{return typeof s==="object"?JSON.stringify(s):String(s)}catch{try{return String(s)}catch{return"[unstringifiable]"}}}).join(" ");n(e,u);t.apply(console,a)}});window.addEventListener("error",(e)=>{const t=e.target;if(t&&t!==window&&t.tagName){const a=t.src||t.href||"";n("resource_error",`${t.tagName} failed to load: ${a}`)}else{n("error",`${e.message||"Unknown error"} at ${e.filename||"?"}:${e.lineno||0}:${e.colno||0}`)}},true);window.addEventListener("unhandledrejection",(e)=>{const t=e.reason;const a=t instanceof Error?`${t.message} ${t.stack}`:String(t);n("error",`Unhandled rejection: ${a}`)});window.addEventListener("click",(e)=>{if(e.defaultPrevented||e.button!==0)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const t=e.composedPath?e.composedPath():[];const a=["button","input","select","textarea","summary","label"];let u=null;for(const v of t){if(!(v instanceof Element))continue;if(v.localName==="a"){if(!(v instanceof HTMLAnchorElement))return;u=v;break}if(a.indexOf(v.localName)!==-1)return}if(!u)return;if(u.isContentEditable)return;const s=u.closest("[contenteditable]");if(s&&s.getAttribute("contenteditable")!=="false")return;const S=(u.getAttribute("target")||"_self").toLowerCase();if(S!=="_self"&&S!=="_top"&&S!=="_parent")return;let _;try{_=new URL(u.href)}catch{return}if(_.protocol!=="http:"&&_.protocol!=="https:")return;if(location.origin==="null")return;if(_.origin===location.origin)return;e.preventDefault();window.open(_.href,"_blank","noopener,noreferrer")});const d=()=>{try{A.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(window.ResizeObserver)new ResizeObserver(d).observe(document.documentElement);const p=()=>{d();if(!document.querySelector('script[type="text/babel"],script[type="text/jsx"]'))return;const e=()=>document.getElementById("root")||document.querySelector("body > div[id]");const t=e()?.firstElementChild??null;let a=0;const u=()=>{const s=e();if(s&&s.firstElementChild!==t||++a>30){d();return}setTimeout(u,100)};setTimeout(u,100)};if(document.readyState==="complete")p();else window.addEventListener("load",p);const f={};let g=0;const h=(e)=>new Promise((t,a)=>{if(!I.length){a(new Error("claude.complete: no parent origin"));return}const u=`c${++g}`;const s=()=>setTimeout(()=>{delete f[u];a(new Error(`claude.complete: no data for ${J/1000}s`))},J);const S=s();f[u]={resolve:t,reject:a,text:"",t:S,arm:s};try{for(const _ of I){A.postMessage({__om_api:true,id:u,body:e},_)}}catch(_){clearTimeout(S);delete f[u];a(_)}});const y=8;const m=async(e,t)=>{if(!Array.isArray(e.messages)){throw new Error("claude.complete: tools require a messages array")}const a=e.messages.slice();const u={...e,tools:e.tools.map((_)=>{if(_===null||typeof _!=="object")return _;const v={};for(const o of Object.keys(_)){if(typeof _[o]!=="function")v[o]=_[o]}return v})};const s=u.tool_choice;const S=s!=null&&(s.type==="any"||s.type==="tool")?{...u,tool_choice:s.disable_parallel_tool_use!==undefined?{type:"auto",disable_parallel_tool_use:s.disable_parallel_tool_use}:{type:"auto"}}:u;for(let _=0;_<y;_++){const v=await h({..._===0?u:S,messages:a});const o=v.message;const r=o&&Array.isArray(o.content)?o.content:null;const l=r?r.filter((c)=>c?.type==="tool_use"):[];if(o?.stop_reason!=="tool_use"||l.length===0){return v.text}const i=[];for(const c of l){const k=t.get(c.name);if(!k){i.push({type:"tool_result",tool_use_id:c.id,content:`no handler for tool "${c.name}"`,is_error:true});continue}try{const b=await k(c.input);const E=typeof b==="string"?b:O(b)??"";i.push({type:"tool_result",tool_use_id:c.id,content:E})}catch(b){i.push({type:"tool_result",tool_use_id:c.id,content:String(b?.message??b??"tool handler failed"),is_error:true})}}a.push({role:"assistant",content:r},{role:"user",content:i})}throw new Error(`claude.complete: exceeded ${y} tool turns`)};window.claude={complete(e){const t=e;if(t!==null&&typeof t==="object"&&Array.isArray(t.tools)&&t.tools.some((a)=>a!==null&&typeof a==="object"&&typeof a.run==="function")){const a=new Map;for(const u of t.tools){if(u!==null&&typeof u==="object"&&typeof u.run==="function"){a.set(String(u.name),u.run)}}return m(t,a)}return h(e).then((a)=>a.text)}};const w={};let R=0;H=(e,t)=>new Promise((a)=>{if(!I.length){a({persisted:false,noHost:true,reason:U});return}const u=`f${++R}`;const s=setTimeout(()=>{delete w[u];a({persisted:false,noHost:true,reason:U})},G);w[u]={settle:a,t:s};try{for(const S of I){A.postMessage({__om_file:true,id:u,op:"write",path:e,content:t},S)}}catch{clearTimeout(s);delete w[u];a({persisted:false,noHost:true,reason:U})}});const O=(e)=>{try{return JSON.stringify(e)}catch{return JSON.stringify(String(e))}};window.addEventListener("message",(e)=>{if(I.indexOf(e.origin)<0)return;if(e.source!==A)return;const t=e.data;if(!t)return;if(t.type==="omelette-preview-refresh"){if(typeof t.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(t.token))return;const s=Math.max(1,Math.floor((t.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+t.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+s;C();return}if(t.__om_file_r){const s=w[t.id];if(!s)return;clearTimeout(s.t);delete w[t.id];s.settle(t.ok?{persisted:true}:{persisted:false,reason:t.error||"write failed"});return}if(t.__om_api_r){const s=f[t.id];if(!s)return;if(t.error!=null){clearTimeout(s.t);delete f[t.id];s.reject(new Error(t.error));return}if(t.chunk!=null){clearTimeout(s.t);s.t=s.arm();s.text+=t.chunk;return}if(t.done){clearTimeout(s.t);delete f[t.id];s.resolve({text:t.text!=null?t.text:s.text,message:t.message});return}return}if(!t.__om_eval)return;const a=t;const u=(s)=>{e.source.postMessage({...s,__om_eval_r:1,id:a.id},e.origin)};try{const s=(0,eval)(a.code);if(s&&typeof s.then==="function"){s.then((S)=>u({ok:1,v:O(S)}),(S)=>u({ok:0,e:String(S)}))}else{u({ok:1,v:O(s)})}}catch(s){u({ok:0,e:String(s)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--[CDATA[<sc-helmet-->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #08090a; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  a { color: #7fd4ff; }
+  a:hover { color: #b9e9ff; }
+  @keyframes sospulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+</style>
+
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #08090a; padding: 24px; font-family: 'Inter Tight', Helvetica, Arial, sans-serif;">
+  <div style="width: 430px; height: 900px; background: #000; border-radius: 44px; border: 2px solid #26292c; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 40px 120px rgba(0,0,0,0.8);">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 30px 6px; color: #8b9196; font-size: 17px; font-weight: 700; flex: 0 0 auto;">
+      <span>{{ clock }}</span>
+      <span>Térerő ●●●● &nbsp; Akku 84%</span>
+    </div>
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; padding: 18px 22px 26px; gap: 18px; min-height: 0;">
+        <div style="padding: 6px 8px 2px; position: relative">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <span onPointerDown="{{ clockHoldStart }}" onPointerUp="{{ clockHoldEnd }}" onPointerLeave="{{ clockHoldEnd }}" onPointerCancel="{{ clockHoldEnd }}" style="color: #fff; font-size: 62px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; cursor: default; user-select: none;">{{ clock }}</span>
+            <sc-if value="{{ flashVisible }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ toggleFlash }}" title="Vaku" style="flex: 0 0 auto; width: 74px; height: 74px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; background: {{ flashBg }}; border: 3px solid {{ flashBorder }}; color: {{ flashColor }};">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14a6 6 0 1 1 8 0c-1 .9-1.4 1.7-1.5 3h-5c-.1-1.3-.5-2.1-1.5-3z"></path><path d="M9.5 20h5"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+          <div style="color: #9aa1a6; font-size: 22px; font-weight: 500; margin-top: 8px;">{{ dateLabel }}</div>
+        <sc-if value="{{ gearVisible }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ gearTap }}" style="position: absolute; top: 1px; z-index: 45; width: 54px; height: 54px; border-radius: 50%; background: #15181a; border: 2px solid #3d4348; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; left: 332px">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8edf1" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.4"></circle><circle cx="12" cy="12" r="7.6"></circle><path d="M12 1.6v2.8M12 19.6v2.8M1.6 12h2.8M19.6 12h2.8M4.6 4.6l2 2M17.4 17.4l2 2M19.4 4.6l-2 2M6.6 17.4l-2 2"></path></svg>
+      </button>
+        </sc-if></div>
+
+        <button onClick="{{ goSos }}" style="flex: 1 1 0; display: flex; align-items: center; gap: 26px; padding: 0 30px; background: #2a0d0d; border: 3px solid #ff4b3e; border-radius: 28px; cursor: pointer; text-align: left;" style-active="background: #3d1212;">
+          <span style="width: 92px; height: 92px; flex: 0 0 auto; border-radius: 50%; background: #ff4b3e; display: flex; align-items: center; justify-content: center; color: #240403; font-size: 30px; font-weight: 900; letter-spacing: 0.02em;">SOS</span>
+          <span style="color: #fff; font-size: 46px; font-weight: 900; letter-spacing: -0.01em;">Segítség</span>
+        </button><button onClick="{{ goPhone }}" style="flex: 1 1 0; display: flex; align-items: center; gap: 26px; padding: 0 30px; background: #0f2418; border: 3px solid #2fbe5f; border-radius: 28px; cursor: pointer; text-align: left;" style-active="background: #17331f;">
+          <span style="width: 92px; height: 92px; flex: 0 0 auto; border-radius: 50%; background: #2fbe5f; display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#04140a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5 9 3.9l1 4.1-2.2 1.6a12 12 0 0 0 6.6 6.6l1.6-2.2 4.1 1 .4 2.4a2 2 0 0 1-2 2.3A16.5 16.5 0 0 1 4.3 5.5a2 2 0 0 1 2.3-2z"></path></svg>
+            <sc-if value="{{ hasMissed }}" hint-placeholder-val="{{ true }}">
+              <span style="position: absolute; top: -8px; right: -8px; min-width: 46px; height: 46px; padding: 0 10px; border-radius: 999px; background: #ff2f22; border: 3px solid #0f2418; color: #fff; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center;">{{ missedCount }}</span>
+            </sc-if>
+          </span>
+          <span style="color: #fff; font-size: 46px; font-weight: 900; letter-spacing: -0.01em; flex: 1 1 auto;">Telefon</span>
+        </button>
+
+        
+
+        <button onClick="{{ goMessages }}" style="flex: 1 1 0; display: flex; align-items: center; gap: 26px; padding: 0 30px; background: #101c2e; border: 3px solid #4d9dff; border-radius: 28px; cursor: pointer; text-align: left;" style-active="background: #16263e;">
+          <span style="width: 92px; height: 92px; flex: 0 0 auto; border-radius: 50%; background: #4d9dff; display: flex; align-items: center; justify-content: center; position: relative;">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#04101f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg>
+            <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}">
+              <span style="position: absolute; top: -8px; right: -8px; min-width: 46px; height: 46px; padding: 0 10px; border-radius: 999px; background: #ff2f22; border: 3px solid #101c2e; color: #fff; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center;">{{ unreadCount }}</span>
+            </sc-if>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="color: #fff; font-size: 46px; font-weight: 900; letter-spacing: -0.01em;">Üzenetek</span>
+            
+          </span>
+        </button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;">
+        <div style="padding: 2px 22px 8px;">
+          <span style="color: #fff; font-size: 30px; font-weight: 900;">Telefon</span>
+        </div>
+        <sc-if value="{{ showTopBar }}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 18px 8px;">
+          <button onClick="{{ showContacts }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 800; background: {{ conBg }}; border: 2px solid {{ conBorder }}; color: {{ conColor }};">Összes névjegy</button>
+          <button onClick="{{ showLog }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 800; background: {{ logBg }}; border: 2px solid {{ logBorder }}; color: {{ logColor }}; display: flex; align-items: center; justify-content: center; gap: 8px;"><span>Hívás napló</span><sc-if value="{{ hasMissed }}" hint-placeholder-val="{{ true }}"><span style="min-width: 32px; height: 32px; border-radius: 999px; background: #ff2f22; color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;">{{ missedCount }}</span></sc-if></button>
+        </div>
+        <div style="flex: 0 0 auto; padding: 0 18px 10px;">
+          <button onClick="{{ showKeypad }}" style="width: 100%; padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 24px; font-weight: 900; background: {{ keyBg }}; border: 2px solid {{ keyBorder }}; color: {{ keyColor }};">Tárcsázás</button>
+        </div>
+        </sc-if>
+
+        <div style="flex: 1 1 auto; display: flex; gap: 10px; min-height: 0; padding-right: 12px;">
+        <sc-if value="{{ isFav }}" hint-placeholder-val="{{ true }}">
+          <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 16px 20px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth;">
+            <sc-for list="{{ favorites }}" as="p" hint-placeholder-count="4">
+              <button onClick="{{ p.call }}" style="display: flex; align-items: center; gap: 20px; padding: 18px 22px; background: #121517; border: 2px solid #2c3033; border-radius: 24px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+                <span style="width: 74px; height: 74px; flex: 0 0 auto; border-radius: 50%; background: #2b3136; color: #fff; font-size: 32px; font-weight: 900; display: flex; align-items: center; justify-content: center; position: relative;">
+                  {{ p.initial }}
+                  <sc-if value="{{ p.hasMissed }}" hint-placeholder-val="{{ false }}">
+                    <span style="position: absolute; top: -4px; right: -4px; width: 26px; height: 26px; border-radius: 50%; background: #ff2f22; border: 3px solid #121517;"></span>
+                  </sc-if>
+                </span>
+                <span style="color: #fff; font-size: 36px; font-weight: 800; flex: 1 1 auto;">{{ p.name }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isContacts }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;">
+          <sc-if value="{{ noLetter }}" hint-placeholder-val="{{ true }}">
+            <div style="flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 16px 10px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(11, 1fr); gap: 8px;">
+              <sc-for list="{{ letters }}" as="l" hint-placeholder-count="44">
+                <button onClick="{{ l.pick }}" style="border-radius: 16px; cursor: pointer; font-family: inherit; font-size: 28px; font-weight: 900; background: {{ l.bg }}; border: 2px solid {{ l.border }}; color: {{ l.color }};">{{ l.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasLetter }}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 0 8px 10px 20px;">
+              <button onClick="{{ clearLetter }}" style="background: #17191b; border: 2px solid #454b50; border-radius: 16px; color: #fff; font-size: 22px; font-weight: 800; padding: 10px 18px; cursor: pointer; font-family: inherit;">← Betűk</button>
+              <span style="color: #9aa1a6; font-size: 22px; font-weight: 700;">{{ letterTitle }}</span>
+            </div>
+            <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 16px 20px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth;">
+            <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="7">
+              <button onClick="{{ c.call }}" style="display: flex; align-items: center; gap: 18px; padding: 16px 20px; background: #121517; border: 2px solid #2c3033; border-radius: 20px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+                <span style="width: 58px; height: 58px; flex: 0 0 auto; border-radius: 50%; background: #2b3136; color: #fff; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center;">{{ c.initial }}</span>
+                <span style="color: #fff; font-size: 30px; font-weight: 700; flex: 1 1 auto;">{{ c.name }}</span>
+                <span style="color: #2fbe5f; font-size: 22px; font-weight: 700;">Hívás</span>
+              </button>
+            </sc-for>
+            </div>
+          </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+          <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 16px 20px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;">
+            <sc-for list="{{ callLog }}" as="l" hint-placeholder-count="5">
+              <button onClick="{{ l.call }}" style="display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #121517; border: 2px solid #2c3033; border-radius: 20px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+                <span style="font-size: 30px; font-weight: 900; width: 34px; text-align: center; color: {{ l.color }};">{{ l.arrow }}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto;">
+                  <span style="color: #fff; font-size: 30px; font-weight: 800;">{{ l.name }}</span>
+                  <span style="color: #9aa1a6; font-size: 20px; font-weight: 500;">{{ l.kind }}</span>
+                </span>
+                <span style="color: #9aa1a6; font-size: 21px; font-weight: 700;">{{ l.time }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isKeypad }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; padding: 0 18px 8px;">
+            <div style="height: 96px; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; overflow: hidden;">
+              <span style="flex: 1 1 auto; text-align: center; color: #fff; font-size: {{ dialFontSize }}; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; min-width: 0;">{{ dialDisplay }}</span>
+              <sc-if value="{{ hasDigits }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ backspace }}" style="flex: 0 0 auto; background: #17191b; border: 2px solid #3a3e42; border-radius: 16px; color: #fff; font-size: 26px; font-weight: 700; padding: 12px 18px; cursor: pointer; font-family: inherit;">⌫</button>
+              </sc-if>
+            </div>
+            <div style="flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 12px; min-height: 0;">
+              <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+                <button onClick="{{ k.press }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: #15181a; border: 2px solid #2f3438; border-radius: 22px; cursor: pointer; font-family: inherit;" style-active="background: #23282c;">
+                  <span style="color: #fff; font-size: 44px; font-weight: 800; line-height: 1;">{{ k.digit }}</span>
+                  <span style="color: #8b9196; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; min-height: 17px;">{{ k.letters }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <button onClick="{{ callDialed }}" style="margin-top: 12px; flex: 0 0 auto; height: 92px; background: #2fbe5f; border: none; border-radius: 26px; color: #04140a; font-size: 36px; font-weight: 900; cursor: pointer; font-family: inherit;" style-active="background: #27a552;">Hívás</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showScroll }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 0 0 auto; width: 78px; display: flex; flex-direction: column; gap: 10px; padding: 0 0 16px;">
+            <button onClick="{{ scrollUp }}" onPointerDown="{{ holdUp }}" onPointerUp="{{ holdEnd }}" onPointerLeave="{{ holdEnd }}" onPointerCancel="{{ holdEnd }}" style="flex: 1 1 0; background: #1b1f22; border: 2px solid #454b50; border-radius: 20px; color: #fff; font-size: 34px; font-weight: 900; cursor: pointer; font-family: inherit;" style-active="background: #2a3034;">▲</button>
+            <button onClick="{{ scrollDown }}" onPointerDown="{{ holdDown }}" onPointerUp="{{ holdEnd }}" onPointerLeave="{{ holdEnd }}" onPointerCancel="{{ holdEnd }}" style="flex: 1 1 0; background: #1b1f22; border: 2px solid #454b50; border-radius: 20px; color: #fff; font-size: 34px; font-weight: 900; cursor: pointer; font-family: inherit;" style-active="background: #2a3034;">▼</button>
+          </div>
+        </sc-if>
+        </div>
+        <button onClick="{{ goHome }}" style="flex: 0 0 auto; width: 100%; height: 94px; background: #d81f1a; border: none; color: #fff; font-size: 34px; font-weight: 900; letter-spacing: 0.06em; cursor: pointer; font-family: inherit;" style-active="background: #b31713;">VISSZA</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMessages }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;">
+        <div style="padding: 2px 22px 8px;">
+          <span style="color: #fff; font-size: 30px; font-weight: 900;">Üzenetek</span>
+        </div>
+        <sc-if value="{{ notReading }}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 18px 8px;">
+          <button onClick="{{ showAllMsg }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 800; background: {{ allBg }}; border: 2px solid {{ allBorder }}; color: {{ allColor }};">Összes</button>
+          <button onClick="{{ showSavedMsg }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 800; background: {{ savedBg }}; border: 2px solid {{ savedBorder }}; color: {{ savedColor }};">Mentett</button>
+        </div>
+        <sc-if value="{{ notFaek }}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 0 0 auto; padding: 0 18px 10px;">
+          <button onClick="{{ showCompose }}" style="width: 100%; padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 24px; font-weight: 900; background: {{ composeBg }}; border: 2px solid {{ composeBorder }}; color: {{ composeColor }};">Üzenet küldés</button>
+        </div>
+        </sc-if>
+        </sc-if>
+        <sc-if value="{{ isReading }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 18px 8px;">
+            <button onClick="{{ closeReader }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 800; background: #15181a; border: 2px solid #2f3438; color: #cfd5da;">Vissza</button>
+            <button onClick="{{ toggleSave }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 800; background: {{ saveBg }}; border: 2px solid {{ saveBorder }}; color: {{ saveColor }};">{{ saveLabel }}</button>
+          </div>
+          <sc-if value="{{ notFaek }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 0 0 auto; padding: 0 18px 10px;">
+            <button onClick="{{ replyMsg }}" style="width: 100%; padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 24px; font-weight: 900; background: #15181a; border: 2px solid #2f3438; color: #cfd5da;">Válasz</button>
+          </div>
+          </sc-if>
+        </sc-if>
+        <sc-if value="{{ isReply }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 18px 10px;">
+            <button onClick="{{ cancelReply }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 800; background: #15181a; border: 2px solid #2f3438; color: #cfd5da;">Vissza</button>
+            <button onClick="{{ sendReply }}" style="padding: 12px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 22px; font-weight: 900; background: {{ replySendBg }}; border: 2px solid {{ replySendBorder }}; color: {{ replySendColor }};">Küldés</button>
+          </div>
+        </sc-if>
+
+        <div style="flex: 1 1 auto; display: flex; gap: 10px; min-height: 0; padding-right: 12px;">
+          <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ true }}">
+            <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 20px 18px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;">
+              <sc-for list="{{ inboxItems }}" as="m" hint-placeholder-count="5">
+                <button onClick="{{ m.open }}" style="flex: 0 0 auto; background: #161b22; border: 2px solid #2c3238; border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+                <div style="display: flex; align-items: baseline; gap: 12px; width: 100%;">
+                  <span style="color: #fff; font-size: 28px; font-weight: 800; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ m.from }}</span>
+                  <span style="color: #8b9196; font-size: 19px; font-weight: 600; flex: 0 0 auto;">{{ m.time }}</span>
+                </div>
+                <div style="color: #dfe4e8; font-size: 24px; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ m.text }}</div>
+              </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isAllMsg }}" hint-placeholder-val="{{ false }}">
+            <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 20px 18px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;">
+              <sc-for list="{{ allItems }}" as="m" hint-placeholder-count="5">
+                <button onClick="{{ m.open }}" style="flex: 0 0 auto; background: #141719; border: 2px solid #2c3238; border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+                <div style="display: flex; align-items: baseline; gap: 12px; width: 100%;">
+                  <span style="color: #fff; font-size: 28px; font-weight: 800; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ m.from }}</span>
+                  <span style="color: #8b9196; font-size: 19px; font-weight: 600; flex: 0 0 auto;">{{ m.time }}</span>
+                </div>
+                <div style="color: #cfd5da; font-size: 24px; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ m.text }}</div>
+              </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isSavedMsg }}" hint-placeholder-val="{{ false }}">
+            <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 20px 18px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;">
+              <sc-for list="{{ savedItems }}" as="m" hint-placeholder-count="3">
+                <button onClick="{{ m.open }}" style="flex: 0 0 auto; background: #141719; border: 2px solid #3a4148; border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+                <div style="display: flex; align-items: baseline; gap: 12px; width: 100%;">
+                  <span style="color: #fff; font-size: 28px; font-weight: 800; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ m.from }}</span>
+                  <span style="color: #8b9196; font-size: 19px; font-weight: 600; flex: 0 0 auto;">{{ m.time }}</span>
+                </div>
+                <div style="color: #cfd5da; font-size: 24px; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ m.text }}</div>
+              </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isCompose }}" hint-placeholder-val="{{ false }}">
+            <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 20px 18px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;">
+              <div style="flex: 0 0 auto; color: #9aa1a6; font-size: 22px; font-weight: 800; letter-spacing: 0.06em;">KINEK?</div>
+              <sc-for list="{{ recipients }}" as="r" hint-placeholder-count="4">
+                <button onClick="{{ r.pick }}" style="flex: 0 0 auto; padding: 14px 20px; border-radius: 18px; cursor: pointer; font-family: inherit; font-size: 28px; font-weight: 800; text-align: left; background: {{ r.bg }}; border: 2px solid {{ r.border }}; color: {{ r.color }};">{{ r.name }}</button>
+              </sc-for>
+              <div style="flex: 0 0 auto; color: #9aa1a6; font-size: 22px; font-weight: 800; letter-spacing: 0.06em; margin-top: 8px;">MIT ÜZEN?</div>
+              <sc-for list="{{ quickTexts }}" as="q" hint-placeholder-count="4">
+                <button onClick="{{ q.pick }}" style="flex: 0 0 auto; padding: 14px 20px; border-radius: 18px; cursor: pointer; font-family: inherit; font-size: 26px; font-weight: 700; text-align: left; background: {{ q.bg }}; border: 2px solid {{ q.border }}; color: {{ q.color }};">{{ q.text }}</button>
+              </sc-for>
+              <button onClick="{{ sendMsg }}" style="flex: 0 0 auto; margin-top: 10px; height: 90px; border-radius: 24px; cursor: pointer; font-family: inherit; font-size: 32px; font-weight: 900; background: {{ sendBg }}; border: none; color: {{ sendColor }};">{{ sendLabel }}</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isReading }}" hint-placeholder-val="{{ false }}">
+            <div ref="{{ listRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 0 4px 20px 18px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;">
+              <div style="flex: 0 0 auto; display: flex; align-items: baseline; gap: 12px;">
+                <span style="color: #fff; font-size: 32px; font-weight: 900; flex: 1 1 auto;">{{ readerFrom }}</span>
+                <span style="color: #8b9196; font-size: 20px; font-weight: 700;">{{ readerTime }}</span>
+              </div>
+              <div style="flex: 0 0 auto; color: #dfe4e8; font-size: 28px; font-weight: 500; line-height: 1.45; text-wrap: pretty;">{{ readerText }}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isReply }}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 0 4px 20px 18px;">
+              <div style="flex: 0 0 auto; color: #9aa1a6; font-size: 24px; font-weight: 800;">Címzett: <span style="color: #fff;">{{ replyTo }}</span></div>
+              <textarea onChange="{{ onReplyType }}" value="{{ replyText }}" placeholder="Írja be az üzenetet…" style="flex: 1 1 auto; min-height: 0; width: 100%; resize: none; background: #121517; border: 2px solid #3a4148; border-radius: 22px; padding: 18px 20px; color: #fff; font-family: inherit; font-size: 28px; font-weight: 500; line-height: 1.4; outline: none;"></textarea>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showScroll }}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 0 0 auto; width: 78px; display: flex; flex-direction: column; gap: 10px; padding: 0 0 16px;">
+              <button onClick="{{ scrollUp }}" onPointerDown="{{ holdUp }}" onPointerUp="{{ holdEnd }}" onPointerLeave="{{ holdEnd }}" onPointerCancel="{{ holdEnd }}" style="flex: 1 1 0; background: #1b1f22; border: 2px solid #454b50; border-radius: 20px; color: #fff; font-size: 34px; font-weight: 900; cursor: pointer; font-family: inherit;" style-active="background: #2a3034;">▲</button>
+              <button onClick="{{ scrollDown }}" onPointerDown="{{ holdDown }}" onPointerUp="{{ holdEnd }}" onPointerLeave="{{ holdEnd }}" onPointerCancel="{{ holdEnd }}" style="flex: 1 1 0; background: #1b1f22; border: 2px solid #454b50; border-radius: 20px; color: #fff; font-size: 34px; font-weight: 900; cursor: pointer; font-family: inherit;" style-active="background: #2a3034;">▼</button>
+            </div>
+          </sc-if>
+        </div>
+        <button onClick="{{ goHome }}" style="flex: 0 0 auto; width: 100%; height: 94px; background: #d81f1a; border: none; color: #fff; font-size: 34px; font-weight: 900; letter-spacing: 0.06em; cursor: pointer; font-family: inherit;" style-active="background: #b31713;">VISSZA</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;">
+        <div style="padding: 2px 22px 10px;">
+          <span style="color: #fff; font-size: 30px; font-weight: 900;">Beállítások</span>
+        </div>
+        <div style="flex: 1 1 auto; overflow-y: auto; padding: 0 18px 20px; display: flex; flex-direction: column; gap: 12px;">
+          <button onClick="{{ openAutoAnswer }}" style="flex: 0 0 auto; width: 100%; display: flex; align-items: center; gap: 16px; padding: 22px 22px; background: #121517; border: 2px solid #2c3033; border-radius: 22px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+            <span style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0;">
+              <span style="color: #fff; font-size: 28px; font-weight: 800;">Automatikus hívásfogadás</span>
+              <span style="color: #9aa1a6; font-size: 20px; font-weight: 600;">{{ autoAnswerSummary }}</span>
+            </span>
+            <span style="color: #6f767c; font-size: 30px; font-weight: 900;">›</span>
+          </button>
+          <button onClick="{{ toggleAutoSpeaker }}" style="flex: 0 0 auto; width: 100%; display: flex; align-items: center; gap: 16px; padding: 22px 22px; background: #121517; border: 2px solid #2c3033; border-radius: 22px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+            <span style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0;">
+              <span style="color: #fff; font-size: 28px; font-weight: 800;">Automatikus kihangosítás</span>
+              <span style="color: #9aa1a6; font-size: 20px; font-weight: 600;">Minden fogadott hívás kihangosítva indul</span>
+            </span>
+            <span style="flex: 0 0 auto; padding: 8px 18px; border-radius: 999px; font-size: 22px; font-weight: 900; background: {{ autoSpkBg }}; border: 2px solid {{ autoSpkBorder }}; color: {{ autoSpkColor }};">{{ autoSpkLabel }}</span>
+          </button>
+          <button onClick="{{ toggleFaek }}" style="flex: 0 0 auto; width: 100%; display: flex; align-items: center; gap: 16px; padding: 22px 22px; background: #121517; border: 2px solid #2c3033; border-radius: 22px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+            <span style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0;">
+              <span style="color: #fff; font-size: 28px; font-weight: 800;">Faék mód</span>
+              <span style="color: #9aa1a6; font-size: 20px; font-weight: 600;">Csak kedvencek, válasz és új üzenet nélkül</span>
+            </span>
+            <span style="flex: 0 0 auto; padding: 8px 18px; border-radius: 999px; font-size: 22px; font-weight: 900; background: {{ faekBg }}; border: 2px solid {{ faekBorder }}; color: {{ faekColor }};">{{ faekLabel }}</span>
+          </button>
+          <button onClick="{{ toggleFlashEnabled }}" style="flex: 0 0 auto; width: 100%; display: flex; align-items: center; gap: 16px; padding: 22px 22px; background: #121517; border: 2px solid #2c3033; border-radius: 22px; cursor: pointer; text-align: left; font-family: inherit;" style-active="background: #1c2124;">
+            <span style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0;">
+              <span style="color: #fff; font-size: 28px; font-weight: 800;">Vaku engedélyezése</span>
+              <span style="color: #9aa1a6; font-size: 20px; font-weight: 600;">Vaku gomb az idő mellett</span>
+            </span>
+            <span style="flex: 0 0 auto; padding: 8px 18px; border-radius: 999px; font-size: 22px; font-weight: 900; background: {{ flashEnBg }}; border: 2px solid {{ flashEnBorder }}; color: {{ flashEnColor }};">{{ flashEnLabel }}</span>
+          </button>
+          <button onClick="{{ exitLauncher }}" style="flex: 0 0 auto; width: 100%; padding: 22px; background: #1c1214; border: 2px solid #5b2a2a; border-radius: 22px; cursor: pointer; text-align: left; font-family: inherit; color: #ff8079; font-size: 28px; font-weight: 800;">Kilépés a launcherből</button>
+          <button onClick="{{ exitAdmin }}" style="flex: 0 0 auto; width: 100%; padding: 22px; background: #121517; border: 2px solid #2c3033; border-radius: 22px; cursor: pointer; text-align: left; font-family: inherit; color: #cfd5da; font-size: 28px; font-weight: 800;">Kilépés az admin módból</button>
+        </div>
+        <button onClick="{{ goHome }}" style="flex: 0 0 auto; width: 100%; height: 94px; background: #d81f1a; border: none; color: #fff; font-size: 34px; font-weight: 900; letter-spacing: 0.06em; cursor: pointer; font-family: inherit;" style-active="background: #b31713;">VISSZA</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAutoAnswer }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;">
+        <div style="padding: 2px 22px 6px;">
+          <span style="color: #fff; font-size: 30px; font-weight: 900;">Automatikus hívásfogadás</span>
+        </div>
+        <div style="padding: 0 22px 10px; color: #9aa1a6; font-size: 21px; font-weight: 600;">A kijelölt hívók hívását 10 másodperc után magától fogadja.</div>
+        <div style="flex: 1 1 auto; overflow-y: auto; padding: 0 18px 20px; display: flex; flex-direction: column; gap: 12px;">
+          <sc-for list="{{ autoList }}" as="a" hint-placeholder-count="5">
+            <button onClick="{{ a.toggle }}" style="flex: 0 0 auto; width: 100%; display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: #121517; border: 2px solid {{ a.border }}; border-radius: 22px; cursor: pointer; text-align: left; font-family: inherit;">
+              <span style="color: #fff; font-size: 30px; font-weight: 800; flex: 1 1 auto; min-width: 0;">{{ a.name }}</span>
+              <span style="flex: 0 0 auto; padding: 8px 18px; border-radius: 999px; font-size: 22px; font-weight: 900; background: {{ a.bg }}; border: 2px solid {{ a.border }}; color: {{ a.color }};">{{ a.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <button onClick="{{ openSettings }}" style="flex: 0 0 auto; width: 100%; height: 94px; background: #d81f1a; border: none; color: #fff; font-size: 34px; font-weight: 900; letter-spacing: 0.06em; cursor: pointer; font-family: inherit;" style-active="background: #b31713;">VISSZA</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isIncoming }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; padding: 46px 22px 22px; gap: 16px; background: #06120b;">
+        <div style="flex: 0 0 auto; color: #8fd0a6; font-size: 24px; font-weight: 800; letter-spacing: 0.08em;">BEJÖVŐ HÍVÁS</div>
+        <div style="flex: 0 0 auto; color: #fff; font-size: 54px; font-weight: 900;">{{ incomingName }}</div>
+        <div style="flex: 0 0 auto; color: #9aa1a6; font-size: 28px; font-weight: 600;">{{ incomingNumber }}</div>
+        <sc-if value="{{ autoAnswering }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 16px;">
+            <span style="width: 96px; height: 96px; flex: 0 0 auto; border-radius: 50%; border: 5px solid #2fbe5f; color: #fff; font-size: 44px; font-weight: 900; display: flex; align-items: center; justify-content: center;">{{ autoLeft }}</span>
+            <span style="color: #8fd0a6; font-size: 24px; font-weight: 700; line-height: 1.3;">másodperc múlva<br>magától fogadja</span>
+          </div>
+        </sc-if>
+        <div style="flex: 1 1 auto;"></div>
+        <button onClick="{{ answerCall }}" style="flex: 0 0 auto; width: 100%; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #2fbe5f; border: none; border-radius: 26px; color: #04140a; font-size: 32px; font-weight: 900; cursor: pointer; font-family: inherit;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5 9 3.9l1 4.1-2.2 1.6a12 12 0 0 0 6.6 6.6l1.6-2.2 4.1 1 .4 2.4a2 2 0 0 1-2 2.3A16.5 16.5 0 0 1 4.3 5.5a2 2 0 0 1 2.3-2z"></path></svg>
+          <span>Fogadás</span>
+        </button>
+        <button onClick="{{ goHome }}" style="flex: 0 0 auto; width: 100%; height: 130px; display: flex; align-items: center; justify-content: center; gap: 14px; background: #d81f1a; border: none; border-radius: 26px; color: #fff; font-size: 30px; font-weight: 900; cursor: pointer; font-family: inherit;">
+          <span>Elutasítás</span>
+        </button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSos }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; padding: 24px 24px 0; gap: 22px; background: #1a0605;">
+        <div style="color: #ff8079; font-size: 26px; font-weight: 800; letter-spacing: 0.08em;">SEGÍTSÉGKÉRÉS</div>
+        <div style="color: #fff; font-size: 40px; font-weight: 900; line-height: 1.15; text-wrap: pretty;">{{ sosHeadline }}</div>
+        <div style="color: #f3c9c6; font-size: 26px; font-weight: 500; line-height: 1.4;">{{ sosNumberLabel }}</div>
+        <div style="flex: 1 1 auto;"></div>
+        <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 18px;">
+          <span style="width: 120px; height: 120px; flex: 0 0 auto; border-radius: 50%; border: 5px solid #ff4b3e; color: #fff; font-size: 58px; font-weight: 900; display: flex; align-items: center; justify-content: center;">{{ sosLeft }}</span>
+          <span style="color: #f3c9c6; font-size: 26px; font-weight: 700; line-height: 1.3;">másodperc múlva<br>indul a hívás</span>
+        </div>
+        <button onClick="{{ confirmSos }}" style="height: 150px; background: #ff4b3e; border: none; border-radius: 30px; color: #240403; font-size: 44px; font-weight: 900; cursor: pointer; font-family: inherit; animation: sospulse 1.8s ease-in-out infinite;">Hívás most</button>
+        <button onClick="{{ goHome }}" style="flex: 0 0 auto; width: 100%; height: 94px; width: calc(100% + 48px); margin: 0 -24px; background: #d81f1a; border: none; color: #fff; font-size: 34px; font-weight: 900; letter-spacing: 0.06em; cursor: pointer; font-family: inherit;" style-active="background: #b31713;">VISSZA</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isCalling }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; padding: {{ callPad }}; gap: 14px; background: #06120b; min-height: 0; overflow: hidden;">
+        <sc-if value="{{ noInCallKeys }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 0 0 auto; color: #8fd0a6; font-size: 24px; font-weight: 800; letter-spacing: 0.08em;">HÍVÁS FOLYAMATBAN</div>
+        </sc-if>
+        <div style="flex: 0 0 auto; color: #fff; font-size: {{ callNameSize }}; font-weight: 900; line-height: 1.1; text-wrap: pretty;">{{ callingName }}</div>
+        <div style="flex: 0 0 auto; color: #9aa1a6; font-size: {{ callNumSize }}; font-weight: 600;">{{ callingNumber }}</div>
+
+        <sc-if value="{{ inCallKeys }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1 1 auto; min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px; padding-top: 6px;">
+            <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+              <button onClick="{{ k.press }}" style="display: flex; align-items: center; justify-content: center; background: #121814; border: 2px solid #2b3830; border-radius: 18px; cursor: pointer; font-family: inherit; color: #fff; font-size: 34px; font-weight: 800;">{{ k.digit }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noInCallKeys }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1 1 auto; min-height: 0;"></div>
+        </sc-if>
+
+        <button onClick="{{ toggleInCallKeys }}" style="flex: 0 0 auto; width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; gap: 14px; background: #121814; border: 2px solid #35443b; border-radius: 22px; cursor: pointer; font-family: inherit; color: #cfd5da; font-size: 28px; font-weight: 800;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2"></circle><circle cx="12" cy="5" r="2"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="5" cy="19" r="2"></circle><circle cx="12" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle></svg>
+          <span>{{ keysLabel }}</span>
+        </button>
+
+        <button onClick="{{ toggleSpeaker }}" style="flex: 0 0 auto; width: 100%; height: {{ callBtnH }}; display: flex; flex-direction: {{ callBtnDir }}; align-items: center; justify-content: center; gap: 12px; border-radius: 26px; cursor: pointer; font-family: inherit; font-size: 30px; font-weight: 900; background: {{ speakerBg }}; border: 3px solid {{ speakerBorder }}; color: {{ speakerColor }};">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-4v14l-5-4H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19.5 6a8 8 0 0 1 0 12"></path></svg>
+          <span>Kihangosítás</span>
+        </button>
+
+        <button onClick="{{ goHome }}" style="flex: 0 0 auto; width: 100%; height: {{ callBtnH }}; display: flex; flex-direction: {{ callBtnDir }}; align-items: center; justify-content: center; gap: 12px; border-radius: 26px; cursor: pointer; font-family: inherit; font-size: 30px; font-weight: 900; background: #d81f1a; border: none; color: #fff;" style-active="background: #b31713;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 14.5c4-5 15-5 19 0l-2.6 2.2-3.4-1.4-.5-2.2c-2.2-.8-4.6-.8-6.8 0l-.5 2.2-3.4 1.4z"></path><path d="M4 5.5 20 21"></path></svg>
+          <span>Lerakás</span>
+        </button>
+      </div>
+    </sc-if>
+
+
+
+
+
+
+
+
+    <sc-if value="{{ pinOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; z-index: 70; background: #000; display: flex; flex-direction: column; padding: 26px 22px 22px; gap: 14px;">
+        <div style="flex: 0 0 auto; color: #fff; font-size: 32px; font-weight: 900;">PIN kód</div>
+        <div style="flex: 0 0 auto; color: {{ pinMsgColor }}; font-size: 24px; font-weight: 700; min-height: 30px;">{{ pinMsg }}</div>
+        <div style="flex: 0 0 auto; height: 74px; display: flex; align-items: center; justify-content: center; letter-spacing: 0.3em; color: #fff; font-size: 46px; font-weight: 900;">{{ pinMask }}</div>
+        <div style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px; overflow: hidden;">
+          <sc-for list="{{ pinKeys }}" as="p" hint-placeholder-count="12">
+            <button onClick="{{ p.press }}" style="display: flex; align-items: center; justify-content: center; background: {{ p.bg }}; border: 2px solid #2f3438; border-radius: 20px; cursor: pointer; font-family: inherit; color: {{ p.color }}; font-size: {{ p.size }}; font-weight: 800;">{{ p.label }}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{ closePin }}" style="flex: 0 0 auto; height: 88px; border-radius: 22px; background: #15181a; border: 2px solid #3d4348; color: #cfd5da; font-size: 28px; font-weight: 800; cursor: pointer; font-family: inherit;">Mégse</button>
+      </div>
+    </sc-if>
+  </div>
+  
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:478,&quot;height&quot;:948},&quot;sosName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Kata (lánya)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SOS&quot;},&quot;sosNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;+36 30 123 4567&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SOS&quot;},&quot;dialpadLetters&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Telefon&quot;},&quot;pinCode&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;1234&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Admin&quot;}}">
+class Component extends DCLogic {
+  state = { screen: 'home', tab: 'fav', dial: '', unreadOpen: true, readOpen: false, calling: null, now: new Date(), scrollable: false, letter: null, msgTab: 'inbox', composeTo: null, composeText: null, sentTo: null, openM: null, savedKeys: [], replyTo: null, replyText: '', clearedMissed: [], readKeys: [], log: [
+    { name: 'Kata', number: '+36 30 123 4567', missed: true, dir: 'in', time: '13:44' },
+    { name: 'Kata', number: '+36 30 123 4567', missed: true, dir: 'in', time: '13:31' },
+    { name: '+36 70 552 8813', number: '+36 70 552 8813', missed: true, dir: 'in', time: '12:50' },
+    { name: 'Éva', number: '+36 20 474 5511', missed: true, dir: 'in', time: '11:12' },
+    { name: 'Péter', number: '+36 20 765 4321', missed: false, dir: 'out', time: '10:40' },
+    { name: 'Dr. Nagy', number: '+36 1 234 5678', missed: false, dir: 'out', time: '9:05' },
+    { name: 'Erzsi', number: '+36 70 111 2233', missed: false, dir: 'in', time: '8:20' }
+  ], sosLeft: 10, speaker: false, inCallKeys: false, pinOpen: false, pin: '', pinMsg: '', admin: false, adminPanel: false, faek: false, flashEnabled: false, flashOn: false, autoAnswer: [], incoming: null, autoLeft: 10, autoSpeaker: false };
+
+  listRef = React.createRef();
+
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: new Date() }), 20000);
+    this.measure();
+  }
+  componentDidUpdate() { this.measure(); }
+  componentWillUnmount() { clearInterval(this.t); }
+
+  startSos() {
+    this.stopSos();
+    this.setState({ screen: 'sos', sosLeft: 10 });
+    this.sosTimer = setInterval(() => {
+      const left = this.state.sosLeft - 1;
+      if (left <= 0) {
+        const name = this.props.sosName ?? 'Kata (lánya)';
+        const number = this.props.sosNumber ?? '+36 30 123 4567';
+        this.call(name, number);
+      } else {
+        this.setState({ sosLeft: left });
+      }
+    }, 1000);
+  }
+
+  stopSos() { clearInterval(this.sosTimer); this.sosTimer = null; }
+
+  startIncoming(name, number) {
+    clearInterval(this.incTimer);
+    this.setState({ screen: 'incoming', incoming: { name, number }, autoLeft: 10 });
+    if (this.state.autoAnswer.includes(name)) {
+      this.incTimer = setInterval(() => {
+        const left = this.state.autoLeft - 1;
+        if (left <= 0) { clearInterval(this.incTimer); this.call(name, number, 'in'); this.setState({ speaker: true }); }
+        else this.setState({ autoLeft: left });
+      }, 1000);
+    }
+  }
+
+  stopIncoming() { clearInterval(this.incTimer); this.incTimer = null; }
+
+  volCheck() {
+    if (this.volUp && this.volDn && !this.volTimer) {
+      this.volTimer = setTimeout(() => {
+        this.volTimer = null;
+        this.setState({ pinOpen: true, pin: '', pinMsg: 'Adja meg a PIN kódot' });
+      }, 3000);
+    }
+  }
+
+  volRelease() {
+    clearTimeout(this.volTimer);
+    this.volTimer = null;
+  }
+
+  pinPress(d) {
+    const target = this.props.pinCode ?? '1234';
+    const next = (this.state.pin + d).slice(0, target.length);
+    if (next.length < target.length) {
+      this.setState({ pin: next, pinMsg: 'Adja meg a PIN kódot' });
+      return;
+    }
+    if (next === target) {
+      this.setState({ pin: '', pinOpen: false, admin: true, adminPanel: false, pinMsg: '' });
+    } else {
+      this.setState({ pin: '', pinMsg: 'Hibás PIN kód' });
+    }
+  }
+
+  hyphenate(word) {
+    const DI = ['DZS','CS','DZ','GY','LY','NY','SZ','TY','ZS'];
+    const V = 'aáeéiíoóöőuúüűAÁEÉIÍOÓÖŐUÚÜŰ';
+    const units = [];
+    for (let i = 0; i < word.length;) {
+      const rest = word.slice(i);
+      const d = DI.find(x => rest.toUpperCase().startsWith(x));
+      const len = d ? d.length : 1;
+      units.push(word.substr(i, len));
+      i += len;
+    }
+    const isV = u => u.length === 1 && V.includes(u);
+    const out = [];
+    for (let i = 0; i < units.length; i++) {
+      out.push(units[i]);
+      if (!isV(units[i])) continue;
+      let j = i + 1, cons = 0;
+      while (j < units.length && !isV(units[j])) { cons++; j++; }
+      if (j >= units.length || cons === 0) continue;
+      const breakAt = cons === 1 ? i + 1 : i + 2;
+      for (let k = i + 1; k < breakAt; k++) out.push(units[k]);
+      if (breakAt <= units.length - 1) out.push('\u00AD');
+      i = breakAt - 1;
+    }
+    return out.join('');
+  }
+
+  measure() {
+    const el = this.listRef.current;
+    const can = !!el && el.scrollHeight > el.clientHeight + 8;
+    if (can !== this.state.scrollable) this.setState({ scrollable: can });
+  }
+
+  scrollBy(dir) {
+    const el = this.listRef.current;
+    if (el) el.scrollTo({ top: el.scrollTop + dir * Math.max(160, el.clientHeight * 0.7), behavior: 'smooth' });
+  }
+
+  holdStart(dir) {
+    this.holdStop();
+    this.held = true;
+    const step = () => {
+      if (!this.held) return;
+      const el = this.listRef.current;
+      if (el) el.scrollTo({ top: el.scrollTop + dir * 4, behavior: 'instant' });
+      this.raf = requestAnimationFrame(step);
+    };
+    this.holdTimer = setTimeout(step, 260);
+  }
+
+  holdStop() {
+    this.held = false;
+    clearTimeout(this.holdTimer);
+    cancelAnimationFrame(this.raf);
+  }
+
+  now() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  addLog(entry) {
+    this.setState(st => ({ log: [{ time: this.now(), ...entry }].concat(st.log) }));
+  }
+
+  call(name, number, dir) {
+    this.stopSos();
+    this.stopIncoming();
+    this.addLog({ name, number, dir: dir || 'out', missed: false });
+    this.setState(st => ({
+      log: st.log.map(e => (e.name === name && e.missed) ? { ...e, missed: false, dir: 'out' } : e),
+      screen: 'calling',
+      calling: { name, number },
+      speaker: st.autoSpeaker,
+      inCallKeys: false,
+      clearedMissed: st.clearedMissed.includes(name) ? st.clearedMissed : st.clearedMissed.concat(name)
+    }));
+  }
+
+  tabStyle(active, hue) {
+    return active
+      ? { bg: hue, border: hue, color: '#06100a' }
+      : { bg: '#15181a', border: '#2f3438', color: '#cfd5da' };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const letters = { '2': 'ABC', '3': 'DEF', '4': 'GHI', '5': 'JKL', '6': 'MNO', '7': 'PQRS', '8': 'TUV', '9': 'WXYZ' };
+    const showLetters = this.props.dialpadLetters ?? true;
+    const keys = ['1','2','3','4','5','6','7','8','9','*','0','#'].map(d => ({
+      digit: d,
+      letters: showLetters ? (letters[d] || '') : '',
+      press: () => this.setState(st => ({ dial: (st.dial + d).slice(0, 14) }))
+    }));
+
+    const favSrc = [
+      { name: 'Kata', relation: 'lánya', number: '+36 30 123 4567' },
+      { name: 'Péter', relation: 'fia', number: '+36 20 765 4321' },
+      { name: 'Dr. Nagy', relation: 'háziorvos', number: '+36 1 234 5678' },
+      { name: 'Erzsi', relation: 'szomszéd', number: '+36 70 111 2233' },
+      { name: 'Zsuzsa', relation: 'testvér', number: '+36 30 444 5566' },
+      { name: 'Anna', relation: 'unoka', number: '+36 20 987 6543' },
+      { name: 'Bálint', relation: 'unoka', number: '+36 20 555 1212' },
+      { name: 'Marika', relation: 'barátnő', number: '+36 70 333 9090' }
+    ];
+    const conSrc = [
+      ['Alma Sámuel', '+36 30 210 3311'], ['Antal Béla', '+36 20 118 2244'],
+      ['Balogh Anna', '+36 30 445 1100'], ['Csizmadia Ilona', '+36 70 900 1177'],
+      ['Dobos Márta', '+36 20 331 4455'], ['Dr. Nagy István', '+36 1 234 5678'],
+      ['Erdős Gyula', '+36 30 771 2200'], ['Fehér Zsuzsa', '+36 30 444 5566'],
+      ['Gál Katalin', '+36 20 654 8899'], ['Gyürki Erzsébet', '+36 70 111 2233'],
+      ['Halász Péter', '+36 20 765 4321'], ['Illés Mária', '+36 30 505 6060'],
+      ['Kovács Kata', '+36 30 123 4567'], ['Lakatos Vera', '+36 70 232 1414'],
+      ['Lukács Ödön', '+36 20 909 3131'], ['Minta Albert', '+36 30 818 2727'],
+      ['Molnár Bálint', '+36 20 555 1212'], ['Nyíri Marika', '+36 70 333 9090'],
+      ['Orosz Tibor', '+36 30 616 7788'], ['Pásztor Éva', '+36 20 474 5511'],
+      ['Szabó Anna', '+36 20 987 6543'], ['Takács Judit', '+36 30 141 5566'],
+      ['Varga Ferenc', '+36 70 828 9922'], ['Zsigmond Klára', '+36 30 363 7744']
+    ].map(([name, number]) => ({ name, number }));
+
+    const alphabet = ['A','Á','B','C','CS','D','DZ','DZS','E','É','F','G','GY','H','I','Í','J','K','L','LY','M','N','NY','O','Ó','Ö','Ő','P','Q','R','S','SZ','T','TY','U','Ú','Ü','Ű','V','W','X','Y','Z','ZS'];
+    const digraphs = ['DZS','CS','DZ','GY','LY','NY','SZ','TY','ZS'];
+    const startCluster = word => {
+      const up = word.toUpperCase();
+      for (const d of digraphs) if (up.startsWith(d)) return d;
+      return up.slice(0, 1);
+    };
+    const words = c => c.name.split(' ').filter(w => w && w !== 'Dr.');
+    const matches = letter => conSrc.filter(c => words(c).some(w => startCluster(w) === letter));
+
+    const fav = this.tabStyle(s.tab === 'fav', '#2fbe5f');
+    const con = this.tabStyle(s.tab === 'contacts', '#2fbe5f');
+    const log = this.tabStyle(s.tab === 'log', '#2fbe5f');
+    const key = this.tabStyle(s.tab === 'keypad', '#2fbe5f');
+    const allS = this.tabStyle(s.msgTab === 'all', '#4d9dff');
+    const savedS = this.tabStyle(s.msgTab === 'saved', '#4d9dff');
+    const composeS = this.tabStyle(s.msgTab === 'compose', '#4d9dff');
+    const msgToggle = t => () => this.setState(st => ({ msgTab: st.msgTab === t ? 'inbox' : t, sentTo: null, openM: null }));
+    const canSend = !!(s.composeTo && s.composeText);
+    const isSaved = !!(s.openM && s.savedKeys.includes(s.openM.from + '|' + s.openM.time));
+    const toggle = t => () => this.setState(st => ({ tab: st.tab === t ? 'fav' : t, dial: '', letter: null }));
+    const entries = s.log;
+    const grouped = [];
+    entries.forEach(e => {
+      const last = grouped[grouped.length - 1];
+      if (e.missed && last && last.missed && last.name === e.name) { last.count++; return; }
+      grouped.push({ ...e, count: 1 });
+    });
+    const callLog = grouped.map(e => e.missed
+      ? { name: e.name, number: e.number, time: e.time, arrow: '↙', color: '#ff4b3e',
+          kind: e.count > 1 ? 'Nem fogadott · ' + e.count + ' hívás' : 'Nem fogadott' }
+      : { name: e.name, number: e.number, time: e.time, arrow: e.dir === 'in' ? '↙' : '↗', color: e.dir === 'in' ? '#2fbe5f' : '#9aa1a6',
+          kind: e.dir === 'in' ? 'Bejövő hívás' : 'Kimenő hívás' });
+    const missedCount = new Set(entries.filter(e => e.missed).map(e => e.name)).size;
+
+    const unreadAll = [
+      { from: 'Kata', time: '14:20', text: 'Anyu, este 6-kor ott vagyok, ne főzz semmit!' },
+      { from: 'Kata', time: '14:02', text: 'Anyu, leírom részletesen, hogy holnap hogyan lesz, mert tudom, hogy jobb, ha minden le van írva. Reggel nyolckor indulok otthonról, előtte még beteszem a mosást, és ha nem csúszom el, negyed kilencre nálad vagyok. Először a gyógyszertárba menjünk, mert a vérnyomáscsökkentő már csak három napra elég, és a receptet is meg kell újítani a rendelőben. Utána a piacra mennénk, ott most van az a nyugdíjas kedvezmény kilencig, szóval érdemes minél előbb odaérni. Írj majd egy listát, hogy mi kell, mert a múltkor otthon maradt a tojás és a tejföl is. Ebédre gondoltam sütök húsgombócot, ahogy szeretsz, csak azt mondd meg, hogy legyen-e mellé krumplipüré vagy inkább rizs. Délután kettőkor jön a szerelő megnézni a csapot, addig biztosan otthon leszünk. Ha bármi közbejön, csak hívj fel, felveszem munka közben is. Anna is küld puszit, jövő hétvégén ő is jön hozzád, akkor majd elhozza azokat a fényképeket, amikről beszéltünk. Ne cipekedj holnapig semmit, mindent elviszek én, jó? Puszi, Kata' },
+      { from: 'Gyógyszertár', time: '11:05', text: 'A rendelt vérnyomásmérő átvehető, nyitva 18 óráig.' },
+      { from: 'Péter', time: '10:32', text: 'Anyu, holnap elviszem a bevásárlásba, jó?' },
+      { from: 'Anna', time: '9:58', text: 'Nagyi, megkaptam a csomagot, köszönöm szépen!' },
+      { from: 'Dr. Nagy', time: '9:14', text: 'A vérvétel eredménye rendben van, minden szép.' },
+      { from: 'Erzsi', time: '8:40', text: 'Átjössz ma délután egy kávéra?' },
+      { from: 'Bálint', time: '8:05', text: 'Nagyi, szombaton megyünk hozzád ebédre.' },
+      { from: 'Rendelő', time: 'Tegnap', text: 'Emlékeztető: a következő ellenőrzés csütörtökön 9:00-kor lesz a második emeleti rendelőben. Kérjük, hozza magával a TAJ-kártyát, a személyi igazolványt és a legutóbbi vérvételi eredményt. Érkezzen tíz perccel korábban, mert a jelentkezés a recepción történik. A vizsgálat előtt nyolc órán át ne étkezzen, vizet azonban ihat. Ha bármi közbejön, kérjük, hívja a rendelőt a 06 1 234 5678 számon, hogy időben tudjunk új időpontot adni valaki másnak.' },
+      { from: 'Zsuzsa', time: 'Tegnap', text: 'Megjöttünk a nyaralásból, holnap hívlak.' },
+      { from: 'Posta', time: 'Tegnap', text: 'Csomagja megérkezett, átvehető a postán.' },
+      { from: 'Marika', time: 'Tegnap', text: 'A jövő heti kirándulás elmarad, sajnos esni fog.' },
+      { from: 'Kata', time: 'Hétfő', text: 'A gyógyszereket kikészítettem a konyhaasztalra.' }
+    ];
+    const readBase = [
+      { from: 'Péter', time: 'Tegnap', text: 'Megjöttünk, minden rendben. Hívlak holnap.' },
+      { from: 'Erzsi', time: 'Tegnap', text: 'A kulcsot betettem a postaládába.' },
+      { from: 'Rendelő', time: 'Hétfő', text: 'Az időpont csütörtök 9:00.' }
+    ];
+    const msgKey = m => m.from + '|' + m.time;
+    const unread = unreadAll.filter(m => !s.readKeys.includes(msgKey(m)));
+    const read = unreadAll.filter(m => s.readKeys.includes(msgKey(m))).concat(readBase);
+
+    const sosName = this.props.sosName ?? 'Kata (lánya)';
+    const sosNumber = this.props.sosNumber ?? '+36 30 123 4567';
+    const two = n => String(n).padStart(2, '0');
+    const days = ['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+    const months = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+
+    return {
+      clock: two(s.now.getHours()) + ':' + two(s.now.getMinutes()),
+      dateLabel: s.now.getFullYear() + '. ' + months[s.now.getMonth()] + ' ' + s.now.getDate() + '., ' + days[s.now.getDay()],
+
+      isHome: s.screen === 'home',
+      isPhone: s.screen === 'phone',
+      isMessages: s.screen === 'messages',
+      isSos: s.screen === 'sos',
+      isCalling: s.screen === 'calling',
+
+      goHome: () => { this.stopSos(); this.stopIncoming(); this.setState({ screen: 'home', dial: '' }); },
+      goPhone: () => this.setState({ screen: 'phone', tab: 'fav', letter: null, dial: '' }),
+      goSos: () => this.startSos(),
+      goMessages: () => this.setState({ screen: 'messages', msgTab: 'inbox', sentTo: null, openM: null, replyTo: null, replyText: '' }),
+
+      isFav: s.tab === 'fav',
+      isContacts: s.tab === 'contacts',
+      isLog: s.tab === 'log',
+      isKeypad: s.tab === 'keypad',
+      showFav: () => this.setState({ tab: 'fav' }),
+      showContacts: () => this.setState(st => (
+        st.tab === 'contacts'
+          ? (st.letter ? { letter: null } : { tab: 'fav' })
+          : { tab: 'contacts', letter: null, dial: '' }
+      )),
+      showLog: toggle('log'),
+      showKeypad: toggle('keypad'),
+
+      missedCount,
+      hasMissed: missedCount > 0,
+
+      listRef: this.listRef,
+      showScroll: s.scrollable,
+      scrollUp: () => this.scrollBy(-1),
+      scrollDown: () => this.scrollBy(1),
+      holdUp: () => this.holdStart(-1),
+      holdDown: () => this.holdStart(1),
+      holdEnd: () => this.holdStop(),
+
+      callLog: callLog.map(l => ({ ...l, call: () => this.call(l.name, '+36 30 000 0000') })),
+
+      favBg: fav.bg, favBorder: fav.border, favColor: fav.color,
+      conBg: con.bg, conBorder: con.border, conColor: con.color,
+      logBg: log.bg, logBorder: log.border, logColor: log.color,
+      keyBg: key.bg, keyBorder: key.border, keyColor: key.color,
+
+      favorites: favSrc.map(p => ({
+        ...p,
+        initial: p.name[0],
+        hasMissed: s.log.some(e => e.missed && e.name === p.name),
+        call: () => this.call(p.name, p.number)
+      })),
+      letters: alphabet.map(l => {
+        const has = matches(l).length > 0;
+        return {
+          label: l,
+          pick: has ? () => this.setState({ letter: l }) : () => {},
+          bg: has ? '#15181a' : '#0d0f10',
+          border: has ? '#3d4348' : '#1c1f21',
+          color: has ? '#fff' : '#3b4145'
+        };
+      }),
+      showTopBar: !(s.tab === 'contacts' && !s.letter) && !s.faek,
+      pickedLetter: s.letter,
+      hasLetter: !!s.letter,
+      noLetter: !s.letter,
+      clearLetter: () => this.setState({ letter: null }),
+      letterTitle: s.letter ? s.letter + ' — ' + matches(s.letter).length + ' névjegy' : '',
+      contacts: (s.letter ? matches(s.letter) : []).map(c => ({
+        name: c.name, initial: c.name[0], call: () => this.call(c.name, c.number)
+      })),
+
+      keys,
+      dialDisplay: s.dial,
+      dialFontSize: (s.dial.length <= 9 ? 46 : s.dial.length <= 12 ? 38 : s.dial.length <= 15 ? 32 : 26) + 'px',
+      hasDigits: s.dial.length > 0,
+      backspace: () => this.setState(st => ({ dial: st.dial.slice(0, -1) })),
+      callDialed: () => this.call(s.dial || 'Ismeretlen szám', s.dial || '—'),
+
+      isReading: !!s.openM && !s.replyTo,
+      notReading: !s.openM && !s.replyTo,
+      readerFrom: s.openM ? s.openM.from : '',
+      readerTime: s.openM ? s.openM.time : '',
+      readerText: s.openM ? s.openM.text : '',
+      closeReader: () => this.setState({ openM: null }),
+      toggleSave: () => this.setState(st => {
+        const k = st.openM.from + '|' + st.openM.time;
+        const next = st.savedKeys.includes(k) ? st.savedKeys.filter(x => x !== k) : st.savedKeys.concat(k);
+        return { savedKeys: next };
+      }),
+      saveLabel: isSaved ? 'Mentve' : 'Mentés',
+      saveBg: isSaved ? '#4d9dff' : '#15181a',
+      saveBorder: isSaved ? '#4d9dff' : '#2f3438',
+      saveColor: isSaved ? '#04101f' : '#cfd5da',
+      replyMsg: () => this.setState({ replyTo: s.openM ? s.openM.from : null, replyText: '', openM: null }),
+      isReply: !!s.replyTo,
+      replyTo: s.replyTo || '',
+      replyText: s.replyText,
+      onReplyType: e => this.setState({ replyText: e.target.value }),
+      cancelReply: () => this.setState({ replyTo: null, replyText: '' }),
+      sendReply: () => { if (s.replyText.trim()) this.setState({ replyTo: null, replyText: '', msgTab: 'inbox' }); },
+      replySendBg: s.replyText.trim() ? '#2fbe5f' : '#15181a',
+      replySendBorder: s.replyText.trim() ? '#2fbe5f' : '#2f3438',
+      replySendColor: s.replyText.trim() ? '#06100a' : '#5c6368',
+
+      inboxItems: unread.map(m => ({ ...m, open: () => this.setState(st => ({ openM: m, readKeys: st.readKeys.includes(msgKey(m)) ? st.readKeys : st.readKeys.concat(msgKey(m)) })) })),
+      allItems: unread.concat(read).map(m => ({ ...m, open: () => this.setState(st => ({ openM: m, readKeys: st.readKeys.includes(msgKey(m)) ? st.readKeys : st.readKeys.concat(msgKey(m)) })) })),
+
+      isInbox: s.msgTab === 'inbox' && !s.openM && !s.replyTo,
+      isAllMsg: s.msgTab === 'all' && !s.openM && !s.replyTo,
+      isSavedMsg: s.msgTab === 'saved' && !s.openM && !s.replyTo,
+      isCompose: s.msgTab === 'compose' && !s.openM && !s.replyTo,
+      showAllMsg: msgToggle('all'),
+      showSavedMsg: msgToggle('saved'),
+      showCompose: msgToggle('compose'),
+      allBg: allS.bg, allBorder: allS.border, allColor: allS.color,
+      savedBg: savedS.bg, savedBorder: savedS.border, savedColor: savedS.color,
+      composeBg: composeS.bg, composeBorder: composeS.border, composeColor: composeS.color,
+      allMsgs: unread.concat(read),
+      savedItems: unread.concat(read).filter(m => s.savedKeys.includes(m.from + '|' + m.time))
+        .map(m => ({ ...m, open: () => this.setState({ openM: m }) })),
+      recipients: (s.composeTo && !favSrc.some(p => p.name === s.composeTo)
+        ? [{ name: s.composeTo }].concat(favSrc.slice(0, 5))
+        : favSrc.slice(0, 5)).map(p => ({
+        name: p.name,
+        pick: () => this.setState({ composeTo: p.name }),
+        bg: s.composeTo === p.name ? '#2fbe5f' : '#15181a',
+        border: s.composeTo === p.name ? '#2fbe5f' : '#2f3438',
+        color: s.composeTo === p.name ? '#06100a' : '#fff'
+      })),
+      quickTexts: ['Hívj fel, kérlek!', 'Minden rendben, ne aggódj.', 'Megjöttem, itthon vagyok.', 'Köszönöm szépen!'].map(t => ({
+        text: t,
+        pick: () => this.setState({ composeText: t }),
+        bg: s.composeText === t ? '#2fbe5f' : '#15181a',
+        border: s.composeText === t ? '#2fbe5f' : '#2f3438',
+        color: s.composeText === t ? '#06100a' : '#cfd5da'
+      })),
+      sendLabel: s.sentTo ? 'Elküldve: ' + s.sentTo : 'Küldés',
+      sendBg: canSend ? '#2fbe5f' : '#1a1d1f',
+      sendColor: canSend ? '#04140a' : '#5c6368',
+      sendMsg: () => { if (canSend) this.setState({ sentTo: s.composeTo, composeTo: null, composeText: null }); },
+
+      unread, read,
+      unreadCount: unread.length,
+      hasUnread: unread.length > 0,
+      readCount: read.length,
+      unreadLabel: unread.length + ' új üzenet',
+      unreadOpen: s.unreadOpen,
+      readOpen: s.readOpen,
+      unreadArrow: s.unreadOpen ? '▾' : '▸',
+      readArrow: s.readOpen ? '▾' : '▸',
+      toggleUnread: () => this.setState(st => ({ unreadOpen: !st.unreadOpen })),
+      toggleRead: () => this.setState(st => ({ readOpen: !st.readOpen })),
+
+      sosHeadline: 'Felhívjuk: ' + sosName,
+      sosLeft: s.sosLeft,
+      sosNumberLabel: sosNumber,
+      confirmSos: () => this.call(sosName, sosNumber),
+
+      volUpDown: () => { this.volUp = true; this.volCheck(); },
+      volUpUp: () => { this.volUp = false; this.volRelease(); },
+      volDnDown: () => { this.volDn = true; this.volCheck(); },
+      volDnUp: () => { this.volDn = false; this.volRelease(); },
+
+      gearVisible: s.admin,
+      gearTap: () => this.setState({ admin: true, screen: 'settings' }),
+      clockHoldStart: () => {
+        clearTimeout(this.clockTimer);
+        this.clockTimer = setTimeout(() => this.setState({ pinOpen: true, pin: '', pinMsg: 'Adja meg a PIN kódot' }), 3000);
+      },
+      clockHoldEnd: () => clearTimeout(this.clockTimer),
+      openSettings: () => this.setState({ screen: 'settings' }),
+      isSettings: s.screen === 'settings',
+      isAutoAnswer: s.screen === 'autoanswer',
+      openAutoAnswer: () => this.setState({ screen: 'autoanswer' }),
+      autoAnswerSummary: s.autoAnswer.length ? s.autoAnswer.join(', ') : 'Senkinél nincs bekapcsolva',
+      autoList: favSrc.map(p => {
+        const on = s.autoAnswer.includes(p.name);
+        return {
+          name: p.name,
+          label: on ? 'BE' : 'KI',
+          bg: on ? '#2fbe5f' : '#15181a',
+          border: on ? '#2fbe5f' : '#2f3438',
+          color: on ? '#06100a' : '#8b9196',
+          toggle: () => this.setState(st => ({
+            autoAnswer: st.autoAnswer.includes(p.name) ? st.autoAnswer.filter(n => n !== p.name) : st.autoAnswer.concat(p.name)
+          }))
+        };
+      }),
+
+      autoSpkLabel: s.autoSpeaker ? 'BE' : 'KI',
+      autoSpkBg: s.autoSpeaker ? '#2fbe5f' : '#15181a',
+      autoSpkBorder: s.autoSpeaker ? '#2fbe5f' : '#2f3438',
+      autoSpkColor: s.autoSpeaker ? '#06100a' : '#8b9196',
+      toggleAutoSpeaker: () => this.setState(st => ({ autoSpeaker: !st.autoSpeaker })),
+
+      notFaek: !s.faek,
+      faekLabel: s.faek ? 'BE' : 'KI',
+      faekBg: s.faek ? '#2fbe5f' : '#15181a',
+      faekBorder: s.faek ? '#2fbe5f' : '#2f3438',
+      faekColor: s.faek ? '#06100a' : '#8b9196',
+      toggleFaek: () => this.setState(st => ({ faek: !st.faek, tab: 'fav', letter: null })),
+
+      flashEnLabel: s.flashEnabled ? 'BE' : 'KI',
+      flashEnBg: s.flashEnabled ? '#2fbe5f' : '#15181a',
+      flashEnBorder: s.flashEnabled ? '#2fbe5f' : '#2f3438',
+      flashEnColor: s.flashEnabled ? '#06100a' : '#8b9196',
+      toggleFlashEnabled: () => this.setState(st => ({ flashEnabled: !st.flashEnabled, flashOn: false })),
+      flashVisible: s.flashEnabled,
+      toggleFlash: () => this.setState(st => ({ flashOn: !st.flashOn })),
+      flashBg: s.flashOn ? '#ffd23f' : '#15181a',
+      flashBorder: s.flashOn ? '#ffd23f' : '#3a3e42',
+      flashColor: s.flashOn ? '#1a1400' : '#8b9196',
+
+      exitLauncher: () => this.setState({ screen: 'home', admin: false }),
+
+      simulateCall: () => this.startIncoming('Kata', '+36 30 123 4567'),
+      isIncoming: s.screen === 'incoming',
+      incomingName: s.incoming ? s.incoming.name : '',
+      incomingNumber: s.incoming ? s.incoming.number : '',
+      autoAnswering: !!(s.incoming && s.autoAnswer.includes(s.incoming.name)),
+      autoLeft: s.autoLeft,
+      answerCall: () => { if (s.incoming) this.call(s.incoming.name, s.incoming.number, 'in'); },
+      kataHungUp: () => {
+        this.stopIncoming();
+        this.addLog({ name: 'Kata', number: '+36 30 123 4567', missed: true, dir: 'in' });
+        this.setState({ screen: 'home', incoming: null, calling: null, speaker: false, inCallKeys: false });
+      },
+
+      isAdmin: s.admin,
+      adminPanelOpen: s.admin && s.adminPanel,
+      toggleAdminPanel: () => this.setState(st => ({ adminPanel: !st.adminPanel })),
+      closeAdminPanel: () => this.setState({ adminPanel: false }),
+      exitAdmin: () => this.setState({ admin: false, adminPanel: false, screen: 'home' }),
+
+      pinOpen: s.pinOpen,
+      pinMask: '•'.repeat(s.pin.length) + '_'.repeat(Math.max(0, (this.props.pinCode ?? '1234').length - s.pin.length)),
+      pinMsg: s.pinMsg,
+      pinMsgColor: s.pinMsg === 'Hibás PIN kód' ? '#ff6b60' : '#9aa1a6',
+      closePin: () => this.setState({ pinOpen: false, pin: '', pinMsg: '' }),
+      pinKeys: ['1','2','3','4','5','6','7','8','9','⌫','0',''].map(d => ({
+        label: d,
+        size: d === '⌫' ? '30px' : '40px',
+        bg: d === '' ? 'transparent' : '#15181a',
+        color: d === '' ? 'transparent' : '#fff',
+        press: d === '' ? () => {} : d === '⌫'
+          ? () => this.setState(st => ({ pin: st.pin.slice(0, -1) }))
+          : () => this.pinPress(d)
+      })),
+
+      inCallKeys: s.inCallKeys,
+      keysLabel: s.inCallKeys ? 'Bezárás' : 'Billentyűzet',
+      callBtnH: s.inCallKeys ? '104px' : '180px',
+      callBtnDir: s.inCallKeys ? 'row' : 'column',
+      callPad: s.inCallKeys ? '16px 22px 18px' : '40px 22px 22px',
+      callNameSize: s.inCallKeys ? '34px' : '52px',
+      callNumSize: s.inCallKeys ? '24px' : '30px',
+      noInCallKeys: !s.inCallKeys,
+      toggleInCallKeys: () => this.setState(st => ({ inCallKeys: !st.inCallKeys })),
+      toggleSpeaker: () => this.setState(st => ({ speaker: !st.speaker })),
+      speakerBg: s.speaker ? '#4d9dff' : '#12181a',
+      speakerBorder: s.speaker ? '#4d9dff' : '#35443b',
+      speakerColor: s.speaker ? '#04101f' : '#cfd5da',
+      callingName: s.calling ? s.calling.name : '',
+      callingNumber: s.calling ? s.calling.number : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

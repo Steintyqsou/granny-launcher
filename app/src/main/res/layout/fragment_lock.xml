@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Zárképernyő: fekete kép, három sarokban egy-egy szám, középen az óra és az
+  akku töltöttsége. Megnyomni CSAK a három sarkot lehet: a középső szöveg nem
+  kattintható, tehát nincs mit véletlenül eltalálni rajta.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lock_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/clock_size"
+            tools:text="16:11" />
+
+        <TextView
+            android:id="@+id/lock_battery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text_secondary"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            tools:text="84%" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/corner_top_right"
+        style="@style/LockCorner"
+        android:layout_gravity="top|end"
+        tools:text="3" />
+
+    <TextView
+        android:id="@+id/corner_bottom_left"
+        style="@style/LockCorner"
+        android:layout_gravity="bottom|start"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/corner_bottom_right"
+        style="@style/LockCorner"
+        android:layout_gravity="bottom|end"
+        tools:text="2" />
+</FrameLayout>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rádiós gomb: itt lehet a távirányító gombjaihoz műveletet rendelni.
+
+  Ez az EGYETLEN képernyő, ahol a vett kód nem hajtja végre a műveletet — itt
+  csak megmutatja, mit CSINÁLNA. Mindenhol máshol végrehajtja.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <include android:id="@+id/status_bar" layout="@layout/view_status_bar" />
+
+    <include android:id="@+id/title" layout="@layout/view_screen_title" />
+
+    <TextView
+        android:id="@+id/radio_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/screen_h_padding"
+        android:paddingEnd="@dimen/screen_h_padding"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_secondary"
+        android:textSize="20sp"
+        tools:text="Figyelés az 5005 porton" />
+
+    <TextView
+        android:id="@+id/radio_probe"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:paddingStart="@dimen/screen_h_padding"
+        android:paddingEnd="@dimen/screen_h_padding"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_muted"
+        android:textSize="20sp"
+        tools:text="Kapcsolat: él · életjel 3 mp-e" />
+
+    <TextView
+        android:id="@+id/radio_code"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="@dimen/screen_h_padding"
+        android:paddingEnd="@dimen/screen_h_padding"
+        android:fontFamily="sans-serif-black"
+        android:textColor="@color/text_primary"
+        android:textSize="40sp"
+        tools:text="Kód: 1234567" />
+
+    <TextView
+        android:id="@+id/radio_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp"
+        android:paddingStart="@dimen/screen_h_padding"
+        android:paddingEnd="@dimen/screen_h_padding"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/phone_soft"
+        android:textSize="22sp"
+        tools:text="Válasszon műveletet ehhez a gombhoz" />
+
+    <!--
+      A nyilak a tartalom MELLETT allnak, nem folotte: a `view_scroll_arrows`
+      egy fix szelessegu oszlop. FrameLayout-ba téve ratakarna a sorokra, es a
+      gyorshivo nevjegyzeken pont ez tortent.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_h_padding"
+        android:paddingEnd="12dp">
+
+        <hu.steintyqsou.grannylauncher.ui.LockableScrollView
+            android:id="@+id/scroller"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingEnd="4dp"
+            android:paddingBottom="20dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/items"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </hu.steintyqsou.grannylauncher.ui.LockableScrollView>
+
+        <include android:id="@+id/arrows" layout="@layout/view_scroll_arrows" />
+    </LinearLayout>
+
+    <include android:id="@+id/back" layout="@layout/view_back_bar" />
+</LinearLayout>

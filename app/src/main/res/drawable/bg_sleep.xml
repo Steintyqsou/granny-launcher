@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A kijelzot lekapcsolo negyzet: szurke, jelzes nelkul - nem gomb-kinezetu,
+     mert nem a nagyinak szol, hanem annak, aki tudja, mire valo. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" />
+            <solid android:color="@color/stroke" />
+            <stroke android:width="2dp" android:color="@color/stroke_strong" />
+        </shape>
+    </item>
+</ripple>

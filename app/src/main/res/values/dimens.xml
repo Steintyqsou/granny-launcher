@@ -1,0 +1,108 @@
+<resources>
+    <!-- A meretek a design .dc.html-jebol jonnek, px -> dp 1:1.
+         A keszulek 480dp szeles, a design kerete 430 - kenyelmesen elfer. -->
+    <dimen name="screen_h_padding">22dp</dimen>
+    <dimen name="status_h_padding">30dp</dimen>
+
+    <dimen name="clock_size">62sp</dimen>
+    <dimen name="date_size">20sp</dimen>
+    <dimen name="status_size">17sp</dimen>
+    <dimen name="status_icon_size">20dp</dimen>
+    <dimen name="title_size">30sp</dimen>
+
+    <dimen name="home_button_radius">28dp</dimen>
+    <dimen name="home_icon_size">84dp</dimen>
+    <dimen name="home_label_size">40sp</dimen>
+    <dimen name="home_gap">18dp</dimen>
+    <!-- A valodi keszulek 411dp szeles, nem 480: a design 30/26dp-je itt
+         az "Uzenetek" feliratot ket sorba torte. -->
+    <dimen name="home_button_h_padding">24dp</dimen>
+    <dimen name="home_label_gap">20dp</dimen>
+
+    <dimen name="badge_size">46dp</dimen>
+    <dimen name="badge_text">26sp</dimen>
+    <dimen name="gear_size">54dp</dimen>
+    <!-- A zseblampa az ora soraban, a szurke negyzet mellett: igy fer el
+         rendes tavolsaggal az ora es a negyzet kozott (411 dp szeles keszulek). -->
+    <dimen name="flash_size">64dp</dimen>
+
+    <dimen name="back_bar_height">94dp</dimen>
+    <dimen name="back_bar_text">34sp</dimen>
+
+    <dimen name="tab_text">22sp</dimen>
+    <dimen name="tab_radius">28dp</dimen>
+    <dimen name="tab_v_padding">12dp</dimen>
+    <dimen name="primary_tab_text">24sp</dimen>
+
+    <dimen name="row_radius">24dp</dimen>
+    <dimen name="fav_avatar">74dp</dimen>
+    <dimen name="fav_avatar_text">32sp</dimen>
+    <dimen name="fav_name_text">36sp</dimen>
+    <dimen name="contact_avatar">58dp</dimen>
+    <dimen name="contact_name_text">30sp</dimen>
+    <!-- Admin sorvegi gombok. A sor a gorgeto nyilak mellett ~300dp: ket gomb
+         mellett a nevnek is maradjon hely, ezert ott az avatar sem latszik. -->
+    <dimen name="row_action_size">50dp</dimen>
+
+    <dimen name="letter_radius">16dp</dimen>
+    <dimen name="letter_text">28sp</dimen>
+    <dimen name="letter_cell">72dp</dimen>
+    <dimen name="letter_margin">3dp</dimen>
+
+    <dimen name="key_radius">22dp</dimen>
+    <dimen name="key_digit">44sp</dimen>
+    <dimen name="key_letters">14sp</dimen>
+    <dimen name="dial_display_height">96dp</dimen>
+    <dimen name="call_button_height">92dp</dimen>
+    <dimen name="call_button_text">36sp</dimen>
+
+    <dimen name="scroll_arrow_width">78dp</dimen>
+    <dimen name="scroll_arrow_text">34sp</dimen>
+
+    <dimen name="msg_from_text">28sp</dimen>
+    <dimen name="msg_time_text">19sp</dimen>
+    <dimen name="msg_body_text">24sp</dimen>
+    <dimen name="reader_body_text">28sp</dimen>
+
+    <dimen name="setting_title">28sp</dimen>
+    <dimen name="setting_subtitle">20sp</dimen>
+    <dimen name="pill_text">22sp</dimen>
+
+    <dimen name="sos_label_text">26sp</dimen>
+    <dimen name="sos_headline_text">40sp</dimen>
+    <dimen name="sos_ring">120dp</dimen>
+    <dimen name="sos_ring_text">58sp</dimen>
+    <dimen name="sos_confirm_height">150dp</dimen>
+    <dimen name="sos_confirm_text">44sp</dimen>
+
+    <dimen name="incoming_name_text">54sp</dimen>
+    <dimen name="incoming_number_text">28sp</dimen>
+    <dimen name="incoming_ring">96dp</dimen>
+    <dimen name="answer_height">170dp</dimen>
+    <dimen name="reject_height">130dp</dimen>
+    <dimen name="call_button_large">180dp</dimen>
+    <dimen name="call_button_small">104dp</dimen>
+
+    <dimen name="pin_title_text">32sp</dimen>
+    <dimen name="pin_mask_text">46sp</dimen>
+    <dimen name="pin_key_text">40sp</dimen>
+    <dimen name="lock_corner">120dp</dimen>
+    <dimen name="lock_corner_margin">28dp</dimen>
+    <dimen name="lock_corner_text">64sp</dimen>
+    <!-- A kepernyo ~72%-a: igy latszik, melyik oldalrol jott az uzenet. -->
+    <dimen name="bubble_max_width">340dp</dimen>
+    <dimen name="keyboard_key_text">34sp</dimen>
+    <dimen name="keyboard_action_text">21sp</dimen>
+    <dimen name="keyboard_preview_height">150dp</dimen>
+    <dimen name="sleep_button_size">110dp</dimen>
+    <dimen name="picker_choice_height">96dp</dimen>
+    <dimen name="picker_choice_text">54sp</dimen>
+    <dimen name="chat_image_size">240dp</dimen>
+    <dimen name="camera_shutter_size">96dp</dimen>
+    <dimen name="attachment_size">140dp</dimen>
+    <dimen name="gallery_button_height">88dp</dimen>
+    <!-- Kezdolap lapozo es csempek -->
+    <dimen name="page_bar_height">84dp</dimen>
+    <dimen name="page_bar_text">30sp</dimen>
+    <dimen name="tile_half_label_size">30sp</dimen>
+</resources>

@@ -1,0 +1,18 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild
+.cxx
+*.apk
+*.keystore
+
+# Az ESP8266 firmware forditasi kimenete
+esp8266/build/
+
+# Kiadasi alairas (kulcs es jelszo) - SOHA ne keruljon a taroloba
+keystore.properties
+*.jks

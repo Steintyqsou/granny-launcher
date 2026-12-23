@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp" android:height="30dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Ceruza: test, hegy, es a radir elvalasztoja. -->
+    <path android:strokeColor="#FFE8EDF1" android:strokeWidth="1.8" android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M15.6,4.4 l4,4 L8.4,19.6 L3.6,20.4 l0.8,-4.8 Z M13.4,6.6 l4,4" />
+</vector>

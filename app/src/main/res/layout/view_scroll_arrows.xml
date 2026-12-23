@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll_arrows"
+    android:layout_width="@dimen/scroll_arrow_width"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingBottom="16dp"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/scroll_up"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_scroll"
+        android:clickable="true"
+        android:contentDescription="@string/scroll_up"
+        android:focusable="true"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:text="@string/arrow_up"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/scroll_arrow_text" />
+
+    <TextView
+        android:id="@+id/scroll_down"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_scroll"
+        android:clickable="true"
+        android:contentDescription="@string/scroll_down"
+        android:focusable="true"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:text="@string/arrow_down"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/scroll_arrow_text" />
+</LinearLayout>

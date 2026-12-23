@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp" android:height="30dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Teto es falak egy vonallal. -->
+    <path android:strokeColor="#FFE8EDF1" android:strokeWidth="1.8" android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3.4,11.2 L12,3.6 l8.6,7.6 M5.6,10 V20.4 h12.8 V10" />
+    <!-- Ajto -->
+    <path android:strokeColor="#FFE8EDF1" android:strokeWidth="1.8" android:fillColor="@android:color/transparent"
+        android:strokeLineJoin="round"
+        android:pathData="M9.8,20.4 V14.4 h4.4 V20.4" />
+</vector>

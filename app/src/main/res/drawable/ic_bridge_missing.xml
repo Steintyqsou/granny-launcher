@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Felső sáv: a rádiós híd nem elérhető (híd-ív + piros felkiáltójel). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- az ív és a pálya -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/text_muted"
+        android:strokeWidth="2"
+        android:pathData="M1,16 L15,16 M2,16 Q8,6 14,16 M5,12 L5,16 M11,12 L11,16" />
+    <!-- felkiáltójel -->
+    <path
+        android:fillColor="@color/sos"
+        android:pathData="M18,3h3v12h-3z M18,18h3v3h-3z" />
+</vector>

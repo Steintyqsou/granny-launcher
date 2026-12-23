@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include android:id="@+id/status_bar" layout="@layout/view_status_bar" />
+    <include android:id="@+id/title" layout="@layout/view_screen_title" />
+
+    <TextView
+        android:id="@+id/hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/screen_h_padding"
+        android:paddingEnd="@dimen/screen_h_padding"
+        android:paddingBottom="10dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="21sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:paddingEnd="12dp">
+
+        <hu.steintyqsou.grannylauncher.ui.LockableScrollView
+            android:id="@+id/scroller"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingStart="18dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="20dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/items"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </hu.steintyqsou.grannylauncher.ui.LockableScrollView>
+
+        <include android:id="@+id/arrows" layout="@layout/view_scroll_arrows" />
+    </LinearLayout>
+
+    <include android:id="@+id/back" layout="@layout/view_back_bar" />
+</LinearLayout>

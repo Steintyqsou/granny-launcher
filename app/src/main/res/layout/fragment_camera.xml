@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Egyszeru kamera: elonezet, Foto/Video valto, nagy exponalo gomb, vaku
+  (Auto/Ki/Be) es a Galeria. Semmi mas - nincs zoom, szuro, beallitas.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Exponalaskor egy pillanatra felvillan: latszik, hogy keszult kep. -->
+        <View
+            android:id="@+id/flash_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/recording"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_btn_red"
+            android:fontFamily="sans-serif-black"
+            android:paddingStart="18dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="6dp"
+            android:textColor="@color/text_primary"
+            android:textSize="26sp"
+            android:visibility="gone"
+            tools:text="● 0:12"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="26sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Nagyitas: fotonal es videonal is, felvetel kozben is. -->
+    <include
+        android:id="@+id/zoom_row"
+        layout="@layout/view_zoom_slider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp" />
+
+    <!-- Foto / Video -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:id="@+id/mode_photo"
+            style="@style/PhoneTab"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/camera_photo" />
+
+        <TextView
+            android:id="@+id/mode_video"
+            style="@style/PhoneTab"
+            android:layout_width="0dp"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:text="@string/camera_video" />
+    </LinearLayout>
+
+    <!-- Galeria | exponalo | vaku -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@+id/gallery"
+            style="@style/PhoneTab"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/camera_gallery" />
+
+        <FrameLayout
+            android:id="@+id/shutter"
+            android:layout_width="@dimen/camera_shutter_size"
+            android:layout_height="@dimen/camera_shutter_size"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/circle_shutter_ring"
+            android:clickable="true"
+            android:contentDescription="@string/camera_shutter"
+            android:focusable="true"
+            android:padding="8dp">
+
+            <View
+                android:id="@+id/shutter_inner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/circle_shutter" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/flash"
+            style="@style/PhoneTab"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/camera_flash_auto" />
+    </LinearLayout>
+
+    <include android:id="@+id/back" layout="@layout/view_back_bar" />
+</LinearLayout>
